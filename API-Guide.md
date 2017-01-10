@@ -1,0 +1,119 @@
+### Objects and Terminology
+Each instance of a game has the following associated objects:
+
+1. Room
+2. Player
+3. User
+4. Message
+5. Outcome
+
+Each object has an associated unique ID, which you can use when storing state and referring to the objects in your own data.
+
+All primitive fields in the objects are strings unless explicitly mentioned otherwise.
+
+The `Room` represents where the game is occurring. It consists of two or more `Player`s. One of them is a special player representing the current device where the game is running and is called the `User`. Your game can broadcast `Data` objects to communicate. Finally, when the game ends, your game code will provide an `Outcome` object which Kapow will use for generating rankings.
+
+### Game Lifecycle
+Once your game has been loaded into view, the `onLoad` life cycle function is called by the SDK, along with a `Room`, if one exists. If not, you can create one by using one of two API functions:
+
+1. `startGameWithFriends`, giving the count of the number of players that your game supports. Kapow will then display an overlay that will allow the user to select a maximum of these many players from among his friends who are already on Kapow.
+
+2. `startGameWithRandomPlayers`, along with any custom attributes (eg. `{difficultyLevel: 'medium'}`) you might want the room to be created with. Kapow will then create a `room` with these attributes and add existing/requesting players who match these set of attributes.
+
+Each of these will return a `Room` in its success callback.
+
+#### Room
+Here is an example `Room` object:
+```
+{
+     roomId: "unique identifier",
+     state: "locked"/"unlocked",
+     players: [
+       ...
+     ]
+}
+```
+Your game can at any time obtain the `Room` object again by calling the `getRoomInfo` API. The `Room` object will be passed to the success callback.
+
+#### Player
+The `Player` object represents a participant in the game. For example:
+```
+{
+     id: "unique identifier",
+     name: "John Doe",
+     nick: "john007",
+     profileImage: "https://example.com/images/user.jpg",
+     affiliation: "invited" / "accepted" / "left" / "rejected" / "unknown"
+}
+```
+The `name` is the full name of the user. The `nick` is the nickname of the user. The `profileImage` is the URL where the user's avatar can be retrieved from. The `affiliation` indicates if the player is currently available or not. 
+
+When someone is invited to play a game (as a result of `startGameWithFriends`), the corresponding player has affiliation set to `invited`.
+
+If some player accepts the invite, or if the same game calls `startGameWithRandomPlayers` from the player's device, then her affiliation will be set to `accepted`. At this time, Kapow will call the game's `onPlayerJoined` callback function for each existing player in the room. 
+
+If some player rejects the invite, then her affiliation will be set to `rejected`. At this time, Kapow will call the game's `onInviteRejected` callback function for each existing player in the room.
+
+If an `accepted` player leaves the game, then her affiliation will be set to `left`, and the `onPlayerLeft` callback function will be called for each existing player in the room.
+
+When someone is invited to play a game (as a result of `startGameWithFriends`), the corresponding player has affiliation set to `invited`.
+
+Each time a player accepts an invitation to join a room or is matched and added to a pre-existing room (in the case of a game with random players), the SDK will trigger your `onPlayerJoined` function.
+
+In the case of a room with random players, as and when you have enough players to start the game, you can call the `lockRoom` API to prevent the addition of more players.
+
+So, for example, consider the scenario where Alice starts the game on her device. From inside the game, she selects the option to play with friends. Because of this, the game calls the `startGameWithFriends` function (with the count of players set to 2). At this time, Kapow will allow Alice to select one friend from her friend list. Suppose Alice selects Bob. This will result in an invite being sent to Bob, and the success callback function that was passed will be invoked with the following `Room` object:
+```
+{
+  roomId: "xxx",
+  state: "unlocked",
+  players: [
+      {
+          id: "yyy",
+          name: "Alice",
+          nick: "alICE",
+          profileImage: "http://example.com/alice.png",
+          affiliation: "accepted"
+      },
+      {
+          id: "zzz",
+          name: "Bob",
+          nick: "bobby",
+          profileImage: "http://example.com/bob.png",
+          affiliation: "invited"
+      }
+  ]
+}
+```
+#### User
+The `User` object refers to Kapow user on whose device the game is currently running. It currently has only one field, which represents the `Player` object corresponding to the user. In the future, we might provide extra information about the user. 
+```
+{
+    player:  Player,
+}
+```
+Your game can at any time obtain the `User` object again by calling the `getUserInfo` API function. The `User` object will be passed to the success callback.
+
+#### Message
+The "Message" object refers to any arbitrary JSON data that your game wants to communicate with other instances of your game. You can do that by calling the "sendData" API function. It takes a "data" argument which can any object (as long as it is JSON serializable). Kapow will broadcast this to the other players in the room, and each of them will have the "onDataReceived" callback function invoked with a "Message" object that looks like this:
+```
+{
+     messageId: "abc",
+     data: ...
+}
+```
+The `messageId` is a unique identifier for the message. The data field is the same as the `data` argument to the `sendData` from the sending device.
+
+Your game can fetch older messages by using the `fetchHistorySince` and the `fetchHistoryBefore` API functions.
+
+Your game can store any information in two databases: the `gameStore` and the `roomStore`. Each of these has `get` and `set` functions which you can use to store any arbitrary key-value pairs. You should use the `gameStore` for any information that is applicable to your game in general (e.g. any user preferences), and use the `roomStore` for any information that is applicable to a particular instance of the game.
+
+#### Outcome
+Finally, you end the game by calling the `endGame` API function. This takes one argument, which is of type `Outcome`. An `Outcome` is an array of player IDs in order of their performance in the game. 
+```
+[
+  "winner-player-id",
+  "second-place-player-id",
+  ...
+]
+```
