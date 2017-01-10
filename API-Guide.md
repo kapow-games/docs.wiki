@@ -21,7 +21,9 @@ The Kapow SDK requires you to split your app into two components:
 
 A couple of Kapow APIs can only be accessed by the latter, including the `sendData` function which broadcasts data within a `room`. Under the premise that clients cannot be trusted, this contract enables server-side validation before actions altering the game state are made.
 
-Your client can trigger the functions you have written on your server side and get their responses back by using the `invokeRPC` API. Worry not, we shall go through this in detail in the tutorial section. You should first acquant yourself with the lifecycle of a game.
+Your client can trigger the functions you have written on your server side and get their responses back by using the `invokeRPC` API. 
+
+Worry not, we shall go through this in detail in the tutorial section. You should first acquant yourself with the lifecycle of a game.
 
 ### Game Lifecycle
 Once your game has been loaded into view, the `onLoad` life cycle function is called by the SDK, along with a `Room`, if one exists. If not, you can create one by using one of two API functions:
