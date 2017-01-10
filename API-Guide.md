@@ -15,6 +15,7 @@ The `Room` represents where the game is occurring. It consists of two or more `P
 
 ### Fundamentals
 The Kapow SDK requires you to split your app into two components:
+
 1. The web app that will be loaded into a web view on mobile clients
 2. JavaScript code that will be executed remotely in a different context
 
