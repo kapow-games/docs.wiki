@@ -71,7 +71,7 @@ Called when an invited player rejects the invite.
 * Room
 ```
 {
-	roomId: "roomIdentifier",
+	roomId: "room_identifier",
 	state: "locked"/"unlocked",
 	players: [
 		...
