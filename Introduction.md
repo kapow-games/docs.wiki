@@ -1,5 +1,3 @@
-# Introduction
-
 The Kapow iOS and Android mobile apps allow users to play games with their friends. There can be multiple game sessions (of the same, or of different games) active at any time.  Each game session can have two or more users, including observers.  The users can communicate with each other with an in-app chat as they are playing.  A notification is displayed to the user if their friend makes a move when the app is not active.
 
 Kapow games are HTML 5 games.  The game developer does not have to adopt any new technology.  The Kapow platform ensures that games run on a modern WebKit incarnation (think Safari and Chrome), so the game developer does not have to worry about compatibility with an unknown set of browsers.
