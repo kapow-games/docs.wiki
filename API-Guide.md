@@ -13,6 +13,15 @@ All primitive fields in the objects are strings unless explicitly mentioned othe
 
 The `Room` represents where the game is occurring. It consists of two or more `Player`s. One of them is a special player representing the current device where the game is running and is called the `User`. Your game can broadcast `Data` objects to communicate. Finally, when the game ends, your game code will provide an `Outcome` object which Kapow will use for generating rankings.
 
+### Fundamentals
+The Kapow SDK requires you to split your app into two components:
+1. The web app that will be loaded into a web view on mobile clients
+2. JavaScript code that will be executed remotely in a different context
+
+A couple of Kapow APIs can only be accessed by the latter, including the `sendData` function which broadcasts data within a `room`. Under the premise that clients cannot be trusted, this contract enables server-side validation before actions altering the game state are made.
+
+Your client can trigger the functions you have written on your server side and get their responses back by using the `invokeRPC` API.
+
 ### Game Lifecycle
 Once your game has been loaded into view, the `onLoad` life cycle function is called by the SDK, along with a `Room`, if one exists. If not, you can create one by using one of two API functions:
 
