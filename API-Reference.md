@@ -52,46 +52,45 @@ Called when an existing player leaves.
 Called when an invited player rejects the invite.
 
 # Objects
-* player
+* Player
 ```
 {
 	name: "Kapow User",
-	id: "guid@kapow.games",
-	profileImage: "https://kapow.games/images/guid.jpg",
+	id: "kapow_user_identifier",
+	profileImage: "https://example.com/photo.jpg",
 	affiliation: invited/accepted/left/rejected/unknown
 }
 ```
-* user
+* User
 ```
 {
 	player: player,
 	...
 }
 ```
-* room
+* Room
 ```
 {
-	roomId: "roomGuid@iris.kapow.games",
-	roomUrl: "ka.pw/roomGuid",
+	roomId: "roomIdentifier",
 	state: "locked"/"unlocked",
 	players: [
 		...
 	]
 }
 ```
-* data
+* Data
 ```
 {
 	messageId: "12381239182312",
 	data/outcome: "..." / <outcome>
-	senderId: guid@kapow.games
+	senderId: player_id
 }
 ```
-* outcome
+* Outcome
 ```
 [
-	player_1@kapow.games,
-	player_2@kapow.games,
-	player_3@kapow.games,
+	player_1_id,
+	player_2_id,
+	player_3_id,
 ]
 ```
