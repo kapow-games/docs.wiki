@@ -63,11 +63,11 @@ These are APIs that are available to both client and server side code.
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
-##### fetchHistorySince(messageId, numberOfMessages, <List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the message denoted by `messageId` in the `successCb`.
+##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageId` in the `successCb`.
 
-##### fetchHistoryBefore(messageId, numberOfMessages, <List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the message denoted by `messageid` in the `successCb`.
+##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageid` in the `successCb`.
 
 #####  Stores
 > These are available on both client side and server side. Note that these two are maintained in different contexts.
