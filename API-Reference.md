@@ -82,37 +82,34 @@ These are APIs that are available to both client and server side code.
 
 ## Lifecycle events
 ### Client
-##### onLoad(<Room>)
-> Called when the game is loaded, along with a `room` object (which can be `null` in case a room hasn’t been created yet).
-
-##### onPause()
-> Called when the game loses focus. This is an indicator for the game developer to persist the game’s state in the `roomStore`.
-
-##### onResume()
-> Called along with the existing `room` details when the game gains focus.
-
-##### onDataReceived(data)
+##### onDataReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
 > Called when one of the players sends out game-data.
 
-##### onGameEnd(outcome)
+##### onLoad(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)>)
+> Called when the game is loaded, along with a [`room`](https://github.com/kapow-games/docs/wiki/API-Reference#room) object (which can be `null` in case a room hasn’t been created yet).
+
+##### onPause()
+> Called when the game loses focus (the app is put in the background). This is an indicator for the game developer to persist the game’s state in the [`roomStore`](https://github.com/kapow-games/docs/wiki/API-Reference#roomStore).
+
+##### onResume()
+> Called when the game gains focus.
+
+##### onGameEnd(<[`Outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome)>)
 > Called when the server signals the end of a game.
 
 ### Server
-`onDataDelivered(data)`
->Called when data is delivered to a particular player in the room.
+##### onDataDelivered(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
+> Called when data is delivered to the server, guaranteeing a broadcast.
 
 ### Common
-`onRoomCreated(room)`
->Called when a room is created.
+##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+> Called when a new/invited player joins/accepts an invitation to the room.
 
-`onPlayerJoined(player)`
->Called when a new/invited player joins.
+##### onPlayerLeft(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+> Called when an existing player leaves.
 
-`onPlayerLeft(player)`
->Called when an existing player leaves.
-
-`onInviteRejected(player)`
->Called when an invited player rejects the invite.
+##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+> Called when an invited player rejects the invite.
 
 ## Objects
 
