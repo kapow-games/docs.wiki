@@ -1,9 +1,9 @@
 ## Client
 These are APIs that are available to your client side code.
-##### startGameWithFriends(numberOfPlayers, <[Room](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
+##### startGameWithFriends(numberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by `numberOfPlayers`.
 
-##### startGameWithRandomPlayers(attributes, <[Room](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
+##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
 ##### invokeRPC('methodName', parameters, successCb, failureCb)
@@ -38,7 +38,7 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
 ## Server
 These are APIs that can be accessed by your server JavaScript file.
 ##### sendData(data, successCb, failureCb)
-> Broadcasts `data` to all players in the room. This triggers the `onDataReceived(data)` function for every player.
+> Broadcasts `data` to all players in the room. This triggers the [`onDataReceived(data)`](https://github.com/kapow-games/docs/wiki/API-Reference#ondatareceiveddata) function for every player.
 
 ##### lockRoom(successCb, failureCb)
 > Locks a room, preventing more players from joining. This is relevant in the case of games against random players, where the players explicitly express interest to starting a game although the room has not been filled with players yet.
@@ -50,23 +50,23 @@ These are APIs that can be accessed by your server JavaScript file.
 > Removes the player identified by `playerId` from the room.
 
 ##### endGame(outcome, successCb, failureCb)
-> Broadcasts the `outcome` within the room and saves it on Kapow servers.
+> Broadcasts the [`outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome) within the room and saves it on Kapow servers.
 
 # Common
 These are APIs that are available to both client and server side code.
-##### getUserInfo(<User> successCb, failureCb)
+##### getUserInfo(<[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> successCb, failureCb)
 > Returns information regarding the user whose device the game is running on in the `successCb`.
 
-##### getRoomInfo(<Room> successCb, failureCb)
+##### getRoomInfo(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 > Returns information regarding the room in the `successCb`.
 
-##### getPlayerInfo(playerId, <Player> successCb, failureCb)
+##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
-##### fetchHistorySince(messageId, numberOfMessages, <List<Message>> successCb, failureCb)
+##### fetchHistorySince(messageId, numberOfMessages, <List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
 > Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the message denoted by `messageId` in the `successCb`.
 
-##### fetchHistoryBefore(messageId, numberOfMessages, <List<Message>> successCb, failureCb)
+##### fetchHistoryBefore(messageId, numberOfMessages, <List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
 > Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the message denoted by `messageid` in the `successCb`.
 
 #####  Stores
