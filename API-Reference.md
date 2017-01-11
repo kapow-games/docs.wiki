@@ -71,30 +71,30 @@ These are APIs that are available to both client and server side code.
 
 #####  Stores
 > These are available on both client side and server side. Note that these two are maintained in different contexts.
-> ###### gameStore.get(key, successCb, failureCb)
-> ###### gameStore.set(key, value, successCb, failureCb)
+> ##### gameStore.get(key, successCb, failureCb)
+> ##### gameStore.set(key, value, successCb, failureCb)
 >> `gameStore` is used to store and retrieve data that is shared across multiple rooms. For example, on the client side user preferences such as in-game-sound settings (muted or not).
 
-> ###### roomStore.get(key, successCb, failureCb)
-> ###### roomStore.set(key, value, successCb, failureCb)
+> ##### roomStore.get(key, successCb, failureCb)
+> ##### roomStore.set(key, value, successCb, failureCb)
 >> `roomStore` is used to store and retrieve data that is specific to a particular room.
 
 
 ## Lifecycle events
 ### Client
-`onLoad(<Room>)`
+##### onLoad(<Room>)
 > Called when the game is loaded, along with a `room` object (which can be `null` in case a room hasn’t been created yet).
 
-`onPause()`
->Called when the game loses focus. This is an indicator for the game developer to persist the game’s state in the `roomStore`.
+##### onPause()
+> Called when the game loses focus. This is an indicator for the game developer to persist the game’s state in the `roomStore`.
 
-`onResume()`
->Called along with the existing `room` details when the game gains focus.
+##### onResume()
+> Called along with the existing `room` details when the game gains focus.
 
-`onDataReceived(data)`
->Called when one of the players sends out game-data.
+##### onDataReceived(data)
+> Called when one of the players sends out game-data.
 
-`onGameEnd(outcome)`
+##### onGameEnd(outcome)
 > Called when the server signals the end of a game.
 
 ### Server
