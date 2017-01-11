@@ -21,7 +21,7 @@ The Kapow SDK requires you to split your app into two components:
 
 A couple of Kapow APIs can only be accessed by the latter, including the `sendData` function which broadcasts data within a `room`. Under the premise that clients cannot be trusted, this contract enables server-side validation before actions altering the game state are made.
 
-Your client can trigger the functions you have written on your server side and get their responses back by using the `invokeRPC` API. 
+Your client can trigger the functions you have written on your server side and get their responses back by using the [`invokeRPC`](https://github.com/kapow-games/docs/wiki/API-Reference#invokerpcmethodname-parameters-successcb-failurecb) API. 
 
 Worry not, we shall go through this in detail in the tutorial section. You should first acquant yourself with the lifecycle of a game.
 
