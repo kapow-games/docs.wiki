@@ -3,7 +3,7 @@ These are APIs that are available to your client side code.
 ##### startGameWithFriends(numberOfPlayers, <[Room](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by `numberOfPlayers`.
 
-##### startGameWithRandomPlayers(attributes, <Room> successCb, failureCb)
+##### startGameWithRandomPlayers(attributes, <[Room](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
 ##### invokeRPC('methodName', parameters, successCb, failureCb)
@@ -119,46 +119,46 @@ These are APIs that are available to both client and server side code.
 #### Player
 ```
 {
-	name: "Kapow User",
-	id: "kapow_user_identifier",
-	profileImage: "https://example.com/photo.jpg",
-	affiliation: invited/accepted/left/rejected/unknown
+    name: "Kapow User",
+    id: "kapow_user_identifier",
+    profileImage: "https://example.com/photo.jpg",
+    affiliation: invited/accepted/left/rejected/unknown
 }
 ```
 
 #### User
 ```
 {
-	player: player,
-	...
+    player: player,
+    ...
 }
 ```
 
 #### Room
 ```
 {
-	roomId: "room_identifier",
-	state: "locked"/"unlocked",
-	players: [
-		...
-	]
+    roomId: "room_identifier",
+    state: "locked"/"unlocked",
+    players: [
+        ...
+    ]
 }
 ```
 
 #### Message
 ```
 {
-	messageId: "12381239182312",
-	data/outcome: "..." / <outcome>
-	senderId: player_id
+    messageId: "12381239182312",
+    data/outcome: "..." / <outcome>
+    senderId: player_id
 }
 ```
 
 #### Outcome
 ```
 [
-	player_1_id,
-	player_2_id,
-	player_3_id,
+    player_1_id,
+    player_2_id,
+    player_3_id,
 ]
 ```
