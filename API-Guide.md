@@ -11,7 +11,7 @@ Each object has an associated unique ID, which you can use when storing state an
 
 All primitive fields in the objects are strings unless explicitly mentioned otherwise.
 
-The `Room` represents where the game is occurring. It consists of two or more `Player`s. One of them is a special player representing the current device where the game is running and is called the `User`. Your game can broadcast `Data` objects to communicate. Finally, when the game ends, your game code will provide an `Outcome` object which Kapow will use for generating rankings.
+The [`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room) represents where the game is occurring. It consists of two or more [`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)s. One of them is a special player representing the current device where the game is running and is called the [`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user). Your game can broadcast [`Data`](https://github.com/kapow-games/docs/wiki/API-Reference#message) objects to communicate. Finally, when the game ends, your game code will provide an [`Outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome) object which Kapow will use for generating rankings.
 
 ### Fundamentals
 The Kapow SDK requires you to split your app into two components:
@@ -19,18 +19,18 @@ The Kapow SDK requires you to split your app into two components:
 1. The web app that will be loaded into a web view on mobile clients
 2. JavaScript code that will be executed remotely in a different context
 
-A couple of Kapow APIs can only be accessed by the latter, including the `sendData` function which broadcasts data within a `room`. Under the premise that clients cannot be trusted, this contract enables server-side validation before actions altering the game state are made.
+A couple of Kapow APIs can only be accessed by the latter, including the [`sendData`](https://github.com/kapow-games/docs/wiki/API-Reference#senddatadata-successcb-failurecb) function which broadcasts data within a [`room`](https://github.com/kapow-games/docs/wiki/API-Reference#room). Under the premise that clients cannot be trusted, this contract enables server-side validation before actions altering the game state are made.
 
 Your client can trigger the functions you have written on your server side and get their responses back by using the [`invokeRPC`](https://github.com/kapow-games/docs/wiki/API-Reference#invokerpcmethodname-parameters-successcb-failurecb) API. 
 
-Worry not, we shall go through this in detail in the tutorial section. You should first acquant yourself with the lifecycle of a game.
+Worry not, we shall go through this in detail in the tutorial section. You should first acquaint yourself with the lifecycle of a game.
 
 ### Game Lifecycle
-Once your game has been loaded into view, the `onLoad` life cycle function is called by the SDK, along with a `Room`, if one exists. If not, you can create one by using one of two API functions:
+Once your game has been loaded into view, the [`onLoad`](https://github.com/kapow-games/docs/wiki/API-Reference#onloadroom) life cycle function is called by the SDK, along with a [`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room), if one exists. If not, you can create one by using one of two API functions:
 
-1. `startGameWithFriends`, giving the count of the number of players that your game supports. Kapow will then display an overlay that will allow the user to select a maximum of these many players from among his friends who are already on Kapow.
+1. [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsnumberofplayers-room-successcb-failurecb), giving the count of the number of players that your game supports. Kapow will then display an overlay that will allow the user to select a maximum of these many players from among his friends who are already on Kapow.
 
-2. `startGameWithRandomPlayers`, along with any custom attributes (eg. `{difficultyLevel: 'medium'}`) you might want the room to be created with. Kapow will then create a `room` with these attributes and add existing/requesting players who match these set of attributes.
+2. [`startGameWithRandomPlayers`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithrandomplayersattributes-room-successcb-failurecb), along with any custom attributes (eg. `{difficultyLevel: 'medium'}`) you might want the room to be created with. Kapow will then create a `room` with these attributes and add existing/requesting players who match these set of attributes.
 
 Each of these will return a `Room` in its success callback.
 
@@ -45,7 +45,7 @@ Here is an example `Room` object:
      ]
 }
 ```
-Your game can at any time obtain the `Room` object again by calling the `getRoomInfo` API. The `Room` object will be passed to the success callback.
+Your game can at any time obtain the `Room` object again by calling the [`getRoomInfo`](https://github.com/kapow-games/docs/wiki/API-Reference#getroominforoom-successcb-failurecb) API. The `Room` object will be passed to the success callback.
 
 #### Player
 The `Player` object represents a participant in the game. For example:
