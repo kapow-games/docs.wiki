@@ -49,7 +49,7 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### kickPlayer(playerId, successCb, failureCb)
 > Removes the player identified by `playerId` from the room.
 
-##### endGame(outcome, successCb, failureCb)
+##### endGame([`outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome), successCb, failureCb)
 > Broadcasts the [`outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome) within the room and saves it on Kapow servers.
 
 # Common
