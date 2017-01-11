@@ -60,21 +60,17 @@ The `Player` object represents a participant in the game. For example:
 ```
 The `name` is the full name of the user. The `nick` is the nickname of the user. The `profileImage` is the URL where the user's avatar can be retrieved from. The `affiliation` indicates if the player is currently available or not. 
 
-When someone is invited to play a game (as a result of `startGameWithFriends`), the corresponding player has affiliation set to `invited`.
+When someone is invited to play a game (as a result of [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsnumberofplayers-room-successcb-failurecb)), the corresponding player has affiliation set to `invited`.
 
-If some player accepts the invite, or if the same game calls `startGameWithRandomPlayers` from the player's device, then her affiliation will be set to `accepted`. At this time, Kapow will call the game's `onPlayerJoined` callback function for each existing player in the room. 
+Each time a player accepts an invitation to join a room or is matched and added to a pre-existing room (in the case of a game with random players) the affiliation is set to `accepted` and the SDK will trigger your [`onPlayerJoined`](https://github.com/kapow-games/docs/wiki/API-Reference#onplayerjoinedplayer) function.
 
-If some player rejects the invite, then her affiliation will be set to `rejected`. At this time, Kapow will call the game's `onInviteRejected` callback function for each existing player in the room.
+If some player rejects the invite, then her affiliation will be set to `rejected`. At this time, Kapow will call the game's [`onInviteRejected`](https://github.com/kapow-games/docs/wiki/API-Reference#oninviterejectedplayer) callback function for each existing player in the room.
 
-If an `accepted` player leaves the game, then her affiliation will be set to `left`, and the `onPlayerLeft` callback function will be called for each existing player in the room.
+If an `accepted` player leaves the game, then her affiliation will be set to `left`, and the [`onPlayerLeft`](https://github.com/kapow-games/docs/wiki/API-Reference#onplayerleftplayer) callback function will be called for each existing player in the room.
 
-When someone is invited to play a game (as a result of `startGameWithFriends`), the corresponding player has affiliation set to `invited`.
+In the case of a room with random players, as and when you have enough players to start the game, you can call the [`lockRoom`](https://github.com/kapow-games/docs/wiki/API-Reference#lockroomsuccesscb-failurecb) API to prevent the addition of more players.
 
-Each time a player accepts an invitation to join a room or is matched and added to a pre-existing room (in the case of a game with random players), the SDK will trigger your `onPlayerJoined` function.
-
-In the case of a room with random players, as and when you have enough players to start the game, you can call the `lockRoom` API to prevent the addition of more players.
-
-So, for example, consider the scenario where Alice starts the game on her device. From inside the game, she selects the option to play with friends. Because of this, the game calls the `startGameWithFriends` function (with the count of players set to 2). At this time, Kapow will allow Alice to select one friend from her friend list. Suppose Alice selects Bob. This will result in an invite being sent to Bob, and the success callback function that was passed will be invoked with the following `Room` object:
+So, for example, consider the scenario where Alice starts the game on her device. From inside the game, she selects the option to play with friends. Because of this, the game calls the [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsnumberofplayers-room-successcb-failurecb) function (with the count of players set to 2). At this time, Kapow will allow Alice to select one friend from her friend list. Suppose Alice selects Bob. This will result in an invite being sent to Bob, and the success callback function that was passed will be invoked with the following `Room` object:
 ```
 {
   roomId: "xxx",
@@ -98,16 +94,16 @@ So, for example, consider the scenario where Alice starts the game on her device
 }
 ```
 #### User
-The `User` object refers to Kapow user on whose device the game is currently running. It currently has only one field, which represents the `Player` object corresponding to the user. In the future, we might provide extra information about the user. 
+The [`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user) object refers to Kapow user on whose device the game is currently running. It currently has only one field, which represents the [`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player) object corresponding to the user. In the future, we might provide extra information about the user. 
 ```
 {
     player:  Player,
 }
 ```
-Your game can at any time obtain the `User` object again by calling the `getUserInfo` API function. The `User` object will be passed to the success callback.
+Your game can at any time obtain the `User` object again by calling the [`getUserInfo`](https://github.com/kapow-games/docs/wiki/API-Reference#getuserinfouser-successcb-failurecb) API function. The `User` object will be passed to the success callback.
 
 #### Message
-The "Message" object refers to any arbitrary JSON data that your game wants to communicate with other instances of your game. You can do that by calling the "sendData" API function. It takes a "data" argument which can any object (as long as it is JSON serializable). Kapow will broadcast this to the other players in the room, and each of them will have the "onDataReceived" callback function invoked with a "Message" object that looks like this:
+The [`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) object refers to any arbitrary JSON data that your game wants to communicate with other instances of your game. You can do that by calling the [`sendData`](https://github.com/kapow-games/docs/wiki/API-Reference#senddatadata-successcb-failurecb) API function. It takes a `data` argument which can any object (as long as it is JSON serializable). Kapow will broadcast this to the other players in the room, and each of them will have the [`onDataReceived`](https://github.com/kapow-games/docs/wiki/API-Reference#ondatareceivedmessage) callback function invoked with a `Message` object that looks like this:
 ```
 {
      messageId: "abc",
@@ -116,12 +112,12 @@ The "Message" object refers to any arbitrary JSON data that your game wants to c
 ```
 The `messageId` is a unique identifier for the message. The data field is the same as the `data` argument to the `sendData` from the sending device.
 
-Your game can fetch older messages by using the `fetchHistorySince` and the `fetchHistoryBefore` API functions.
+Your game can fetch older messages by using the [`fetchHistorySince`](https://github.com/kapow-games/docs/wiki/API-Reference#fetchhistorysincemessageid-numberofmessages-listmessage-successcb-failurecb) and the [`fetchHistoryBefore`](https://github.com/kapow-games/docs/wiki/API-Reference#fetchhistorybeforemessageid-numberofmessages-listmessage-successcb-failurecb) API functions.
 
-Your game can store any information in two databases: the `gameStore` and the `roomStore`. Each of these has `get` and `set` functions which you can use to store any arbitrary key-value pairs. You should use the `gameStore` for any information that is applicable to your game in general (e.g. any user preferences), and use the `roomStore` for any information that is applicable to a particular instance of the game.
+Your game can store any information in two databases: the [`gameStore`](https://github.com/kapow-games/docs/wiki/API-Reference#gamestoregetkey-successcb-failurecb) and the [`roomStore`](https://github.com/kapow-games/docs/wiki/API-Reference#roomstoregetkey-successcb-failurecb). Each of these has `get` and `set` functions which you can use to store any arbitrary key-value pairs. You should use the `gameStore` for any information that is applicable to your game in general (e.g. any user preferences), and use the `roomStore` for any information that is applicable to a particular instance of the game.
 
 #### Outcome
-Finally, you end the game by calling the `endGame` API function. This takes one argument, which is of type `Outcome`. An `Outcome` is an array of player IDs in order of their performance in the game. 
+Finally, you end the game by calling the [`endGame`](https://github.com/kapow-games/docs/wiki/API-Reference#endgameoutcome-successcb-failurecb) API function. This takes one argument, which is of type [`Outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome). An `Outcome` is an array of player IDs in order of their performance in the game. 
 ```
 [
   "winner-player-id",
