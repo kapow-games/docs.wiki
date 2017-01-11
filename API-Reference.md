@@ -1,12 +1,12 @@
-# Client
+## Client
 These are APIs that are available to your client side code.
-###### startGameWithFriends(numberOfPlayers, <Room> successCb, failureCb)
+##### startGameWithFriends(numberOfPlayers, <[Room](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by `numberOfPlayers`.
 
-###### startGameWithRandomPlayers(attributes, <Room> successCb, failureCb)
+##### startGameWithRandomPlayers(attributes, <Room> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
-###### invokeRPC('methodName', parameters, successCb, failureCb)
+##### invokeRPC('methodName', parameters, successCb, failureCb)
 
 > Invokes `methodName(parameters)` within your server JavaScript file.
 > The `successCb` is called with the value you return from your function.
@@ -35,38 +35,53 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
   });
 ```
 
-# Server
+## Server
 These are APIs that can be accessed by your server JavaScript file.
-###### sendData(data, successCb, failureCb)
+##### sendData(data, successCb, failureCb)
 > Broadcasts `data` to all players in the room. This triggers the `onDataReceived(data)` function for every player.
 
-###### lockRoom(successCb, failureCb)
+##### lockRoom(successCb, failureCb)
 > Locks a room, preventing more players from joining. This is relevant in the case of games against random players, where the players explicitly express interest to starting a game although the room has not been filled with players yet.
 
-###### unlockRoom(successCb, failureCb)
+##### unlockRoom(successCb, failureCb)
 > Unlocks a room, leaving it open for players to join. This is relevant for games like Poker, where the gameplay allows for players to join and leave the table (/room) midway.
 
-###### kickPlayer(playerId, successCb, failureCb)
+##### kickPlayer(playerId, successCb, failureCb)
 > Removes the player identified by `playerId` from the room.
 
-###### endGame(outcome, successCb, failureCb)
+##### endGame(outcome, successCb, failureCb)
 > Broadcasts the `outcome` within the room and saves it on Kapow servers.
 
 # Common
 These are APIs that are available to both client and server side code.
-* `getUserInfo(<User> successCb, failureCb)`
-* `getRoomInfo(<Room> successCb, failureCb)`
-* `getPlayerInfo(playerId, <Player> successCb, failureCb)`
-* `fetchHistorySince(messageId, numberOfMessages, <List<Data>> successCb, failureCb)`
-* `fetchHistoryBefore(messageId, numberOfMessages, <List<Data>> successCb, failureCb)`
-* Stores. Note that client side and server side stores are maintained in different contexts.
-  * `gameStore.get(key, successCb, failureCb)`
-  * `gameStore.set(key, value, successCb, failureCb)`
-  * `roomStore.get(key, successCb, failureCb)`
-  * `roomStore.set(key, value, successCb, failureCb)`
+##### getUserInfo(<User> successCb, failureCb)
+> Returns information regarding the user whose device the game is running on in the `successCb`.
 
-# Lifecycle events
-## Client
+##### getRoomInfo(<Room> successCb, failureCb)
+> Returns information regarding the room in the `successCb`.
+
+##### getPlayerInfo(playerId, <Player> successCb, failureCb)
+> Returns information regarding the player denoted by `playerId` in the `successCb`.
+
+##### fetchHistorySince(messageId, numberOfMessages, <List<Message>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the message denoted by `messageId` in the `successCb`.
+
+##### fetchHistoryBefore(messageId, numberOfMessages, <List<Message>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the message denoted by `messageid` in the `successCb`.
+
+#####  Stores
+> These are available on both client side and server side. Note that these two are maintained in different contexts.
+> ###### gameStore.get(key, successCb, failureCb)
+> ###### gameStore.set(key, value, successCb, failureCb)
+>> `gameStore` is used to store and retrieve data that is shared across multiple rooms. For example, on the client side user preferences such as in-game-sound settings (muted or not).
+
+> ###### roomStore.get(key, successCb, failureCb)
+> ###### roomStore.set(key, value, successCb, failureCb)
+>> `roomStore` is used to store and retrieve data that is specific to a particular room.
+
+
+## Lifecycle events
+### Client
 `onLoad(<Room>)`
 > Called when the game is loaded, along with a `room` object (which can be `null` in case a room hasn’t been created yet).
 
@@ -82,11 +97,11 @@ These are APIs that are available to both client and server side code.
 `onGameEnd(outcome)`
 > Called when the server signals the end of a game.
 
-## Server
+### Server
 `onDataDelivered(data)`
 >Called when data is delivered to a particular player in the room.
 
-## Common
+### Common
 `onRoomCreated(room)`
 >Called when a room is created.
 
@@ -99,9 +114,9 @@ These are APIs that are available to both client and server side code.
 `onInviteRejected(player)`
 >Called when an invited player rejects the invite.
 
-# Objects
+## Objects
 
-## Player
+#### Player
 ```
 {
 	name: "Kapow User",
@@ -111,7 +126,7 @@ These are APIs that are available to both client and server side code.
 }
 ```
 
-## User
+#### User
 ```
 {
 	player: player,
@@ -119,7 +134,7 @@ These are APIs that are available to both client and server side code.
 }
 ```
 
-## Room
+#### Room
 ```
 {
 	roomId: "room_identifier",
@@ -130,7 +145,7 @@ These are APIs that are available to both client and server side code.
 }
 ```
 
-## Data
+#### Message
 ```
 {
 	messageId: "12381239182312",
@@ -139,7 +154,7 @@ These are APIs that are available to both client and server side code.
 }
 ```
 
-## Outcome
+#### Outcome
 ```
 [
 	player_1_id,
