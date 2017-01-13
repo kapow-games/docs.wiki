@@ -81,6 +81,8 @@ These are APIs that are available to both client and server side code.
 
 
 ## Lifecycle events
+Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
+
 ### Client
 ##### onDataReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
 > Called when one of the players sends out game-data.
