@@ -101,7 +101,7 @@ Note that each of these functions is to be defined inside the scope of a globall
 > Called when the server signals the end of a game.
 
 ### Server
-##### onDataDelivered(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
+##### onMessageDelivered(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
 > Called when data is delivered to the server, guaranteeing a broadcast.
 
 ### Common
