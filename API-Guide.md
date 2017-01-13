@@ -25,6 +25,8 @@ Your client can trigger the functions you have written on your server side and g
 
 Worry not, we shall go through this in detail in the tutorial section. You should first acquaint yourself with the lifecycle of a game.
 
+**Note that Kapow expects all of your functions to be defined in the scope of a global `game` object.**
+
 ### Game Lifecycle
 Once your game has been loaded into view, the [`onLoad`](https://github.com/kapow-games/docs/wiki/API-Reference#onloadroom) life cycle function is called by the SDK, along with a [`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room), if one exists. If not, you can create one by using one of two API functions:
 
