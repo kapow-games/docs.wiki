@@ -34,6 +34,7 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
     console.error("Error: ", e);
   });
 ```
+**Note that all functions that are to be invoked remotely in this way are to be defined within the scope of a globally accessible `game` object (like in the example).**
 
 ## Server
 These are APIs that can be accessed by your server JavaScript file.
