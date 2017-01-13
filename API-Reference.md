@@ -36,6 +36,15 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
 ```
 **Note that all functions that are to be invoked remotely in this way are to be defined within the scope of a globally accessible `game` object (like in the example).**
 
+#####  Stores
+> ##### gameStore.get(key, successCb, failureCb)
+> ##### gameStore.set(key, value, successCb, failureCb)
+>> `gameStore` is used to store and retrieve data that is shared across multiple rooms. For example, user preferences such as in-game-sound settings (muted or not).
+
+> ##### roomStore.get(key, successCb, failureCb)
+> ##### roomStore.set(key, value, successCb, failureCb)
+>> `roomStore` is used to store and retrieve data that is specific to a particular room.
+
 ## Server
 These are APIs that can be accessed by your server JavaScript file.
 ##### sendData(data, successCb, failureCb)
@@ -69,17 +78,6 @@ These are APIs that are available to both client and server side code.
 
 ##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
 > Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageid` in the `successCb`.
-
-#####  Stores
-> These are available on both client side and server side. Note that these two are maintained in different contexts.
-> ##### gameStore.get(key, successCb, failureCb)
-> ##### gameStore.set(key, value, successCb, failureCb)
->> `gameStore` is used to store and retrieve data that is shared across multiple rooms. For example, on the client side user preferences such as in-game-sound settings (muted or not).
-
-> ##### roomStore.get(key, successCb, failureCb)
-> ##### roomStore.set(key, value, successCb, failureCb)
->> `roomStore` is used to store and retrieve data that is specific to a particular room.
-
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
