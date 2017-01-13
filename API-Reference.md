@@ -11,9 +11,9 @@ These are APIs that are available to your client side code.
 > Invokes `methodName(parameters)` within your server JavaScript file.
 > The `successCb` is called with the value you return from your function.
 
-> For example, if your server.js contains
+> For example, if the `game` object of your server.js contains a function named `makeMove` as follows:
 ```
-makeMove(move) {
+game.makeMove = function(move) {
   if (isValid(move)) {
     kapow.sendData(move);
     return true;
@@ -22,7 +22,7 @@ makeMove(move) {
   }
 }
 ```
-> You can invoke this function from your client side code using
+> You can invoke this function from your client side code using:
 ```
 kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
     if (wasSuccessful) {
