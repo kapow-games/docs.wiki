@@ -39,7 +39,7 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
 ## Server
 These are APIs that can be accessed by your server JavaScript file.
 ##### sendData(data, successCb, failureCb)
-> Broadcasts `data` to all players in the room. This triggers the [`onDataReceived(data)`](https://github.com/kapow-games/docs/wiki/API-Reference#ondatareceiveddata) function for every player.
+> Broadcasts `data` to all players in the room. This triggers the [`onMessageReceived(message)`](https://github.com/kapow-games/docs/wiki/API-Reference#onmessagereceivedmessage) function for every player.
 
 ##### lockRoom(successCb, failureCb)
 > Locks a room, preventing more players from joining. This is relevant in the case of games against random players, where the players explicitly express interest to starting a game although the room has not been filled with players yet.
@@ -85,7 +85,7 @@ These are APIs that are available to both client and server side code.
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
 
 ### Client
-##### onDataReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
+##### onMessageReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
 > Called when one of the players sends out game-data.
 
 ##### onLoad(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)>)
