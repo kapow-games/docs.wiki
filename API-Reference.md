@@ -13,7 +13,7 @@ These are APIs that are available to your client side code.
 
 > For example, if the `game` object of your server.js contains a function named `makeMove` as follows:
 ```
-game.makeMove = function(move) {
+makeMove = function(move) {
   if (isValid(move)) {
     kapow.sendData(move);
     return true;
@@ -34,7 +34,6 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
     console.error("Error: ", e);
   });
 ```
-**Note that all functions that are to be invoked remotely in this way are to be defined within the scope of a globally accessible `game` object (like in the example).**
 
 #####  Stores
 > ##### gameStore.get(key, successCb, failureCb)
