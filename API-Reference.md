@@ -11,7 +11,7 @@ These are APIs that are available to your client side code.
 > Invokes `methodName(parameters)` within your server JavaScript file.
 > The `successCb` is called with the value you return from your function.
 
-> For example, if the `game` object of your server.js contains a function named `makeMove` as follows:
+> For example, if your server.js contains a function named `makeMove` as follows:
 ```
 makeMove = function(move) {
   if (isValid(move)) {
