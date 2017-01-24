@@ -146,7 +146,7 @@ Note that each of these functions is to be defined inside the scope of a globall
 ```
 {
     messageId: "12381239182312",
-    data/outcome: "..." / <outcome>
+    data/outcome: {...} / [...]
     senderId: player_id
 }
 ```
