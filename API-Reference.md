@@ -1,7 +1,7 @@
 ## Client
 These are APIs that are available to your client side code.
-##### startGameWithFriends(numberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
->Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by `numberOfPlayers`.
+##### startGameWithFriends(minimumNumberOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
+>Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by the first two arguments.
 
 ##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
