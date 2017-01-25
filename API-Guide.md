@@ -2,7 +2,7 @@
 Each instance of a game has the following associated objects:
 
 1. Room
-2. Player
+2. Players
 3. User
 4. Message
 5. Outcome
@@ -30,7 +30,7 @@ Worry not, we shall go through this in detail in the tutorial section. You shoul
 ### Game Lifecycle
 Once your game has been loaded into view, the [`onLoad`](https://github.com/kapow-games/docs/wiki/API-Reference#onloadroom) life cycle function is called by the SDK, along with a [`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room), if one exists. If not, you can create one by using one of two API functions:
 
-1. [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsnumberofplayers-room-successcb-failurecb), giving the count of the number of players that your game supports. Kapow will then display an overlay that will allow the user to select a maximum of these many players from among his friends who are already on Kapow.
+1. [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsminimumnumberofplayers-maximumnumberofplayers-room-successcb-failurecb), giving the count of the number of players that your game supports. Kapow will then display an overlay that will allow the user to select a maximum of these many players from among his friends who are already on Kapow.
 
 2. [`startGameWithRandomPlayers`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithrandomplayersattributes-room-successcb-failurecb), along with any custom attributes (eg. `{difficultyLevel: 'medium'}`) you might want the room to be created with. Kapow will then create a `room` with these attributes and add existing/requesting players who match these set of attributes.
 
@@ -72,7 +72,7 @@ If an `accepted` player leaves the game, then her affiliation will be set to `le
 
 In the case of a room with random players, as and when you have enough players to start the game, you can call the [`lockRoom`](https://github.com/kapow-games/docs/wiki/API-Reference#lockroomsuccesscb-failurecb) API to prevent the addition of more players.
 
-So, for example, consider the scenario where Alice starts the game on her device. From inside the game, she selects the option to play with friends. Because of this, the game calls the [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsnumberofplayers-room-successcb-failurecb) function (with the count of players set to 2). At this time, Kapow will allow Alice to select one friend from her friend list. Suppose Alice selects Bob. This will result in an invite being sent to Bob, and the success callback function that was passed will be invoked with the following `Room` object:
+So, for example, consider the scenario where Alice starts the game on her device. From inside the game, she selects the option to play with friends. Because of this, the game calls the [`startGameWithFriends`](https://github.com/kapow-games/docs/wiki/API-Reference#startgamewithfriendsminimumnumberofplayers-maximumnumberofplayers-room-successcb-failurecb) function (with the count of players set to 2). At this time, Kapow will allow Alice to select one friend from her friend list. Suppose Alice selects Bob. This will result in an invite being sent to Bob, and the success callback function that was passed will be invoked with the following `Room` object:
 ```
 {
   roomId: "xxx",
