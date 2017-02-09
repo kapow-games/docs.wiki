@@ -6,6 +6,12 @@ These are APIs that are available to your client side code.
 ##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
+##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageId` in the `successCb`.
+
+##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageid` in the `successCb`.
+
 ##### invokeRPC('methodName', parameters, successCb, failureCb)
 
 > Invokes `methodName(parameters)` within your server JavaScript file.
@@ -71,12 +77,6 @@ These are APIs that are available to both client and server side code.
 
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
-
-##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageId` in the `successCb`.
-
-##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageid` in the `successCb`.
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
