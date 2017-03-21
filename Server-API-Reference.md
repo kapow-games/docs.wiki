@@ -17,10 +17,10 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks), successCb, failureCb)
 > Broadcasts the [`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks) within the room as an `outcome` and saves it on Kapow servers.
 
-#### sendNotification(playerId, notification, successCb, failureCb)
+##### sendNotification(playerId, notification, successCb, failureCb)
 > Sends [`notification`](https://github.com/kapow-games/docs/wiki/Objects#notification) to the specified player.
 
-#### scheduleRpc(functionName, parameter, delayInMinutes, successCb, failureCb)
+##### scheduleRpc(functionName, parameter, delayInMinutes, successCb, failureCb)
 > Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
 
 ##### <[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> getUserInfo()
