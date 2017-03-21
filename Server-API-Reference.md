@@ -14,17 +14,26 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### setNextPlayer(playerId, roomId, successCb, failureCb)
 > Tells every player in the room whose turn it is next. This triggers the `onTurnChanged(playerId)` function on the client side.
 
-##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome), successCb, failureCb)
-> Broadcasts the [`ranks`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome) within the room and saves it on Kapow servers.
+##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks), successCb, failureCb)
+> Broadcasts the [`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks) within the room as an `outcome` and saves it on Kapow servers.
 
-##### getUserInfo(<[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> successCb, failureCb)
-> Returns information regarding the user whose device the game is running on in the `successCb`.
+#### sendNotification(playerId, notification, successCb, failureCb)
+> Sends [`notification`](https://github.com/kapow-games/docs/wiki/Objects#notification) to the specified player.
 
-##### getRoomInfo(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
-> Returns information regarding the room in the `successCb`.
+#### scheduleRpc(functionName, parameter, delayInMinutes, successCb, failureCb)
+> Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
+
+##### <[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> getUserInfo()
+> Returns information regarding the user who invoked the server side code.
+
+##### <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> getRoomInfo()
+> Returns information regarding the room in whose context the server side code was invoked.
 
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
+
+##### return(data)
+> Returns `data` as a response to the client that invoked the server side function.
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible game object.
