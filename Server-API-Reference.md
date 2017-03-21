@@ -27,6 +27,7 @@ These are APIs that can be accessed by your server JavaScript file.
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
 ## Lifecycle events
+Note that each of these functions is to be defined inside the scope of a globally accessible game object.
 
 ##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
 > Called when a new/invited player joins/accepts an invitation to the room.
