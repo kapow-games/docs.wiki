@@ -9,7 +9,7 @@ These are APIs that are available to your client side code.
 ##### startGame([player_1_id, player_2_id, ...], <Room> successCb, failureCb)
 >Creates a `Room` with the mentioned players, and sends out an invitation to all of them.
 
-##### startGameWithFriends(minimumNumberOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
+##### startGameWithFriends(minimumNumbserOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by the first two arguments.
 
 ##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
@@ -93,7 +93,7 @@ Note that each of these functions is to be defined inside the scope of a globall
 > Called when the server signals the end of a game.
 
 ##### onTurnChange(player_id)
-> Called as a result of a `setNextPlayer` API call. Indicates who the next player to make the move is. You can compare this with the user's own player-id to check if it's his turn currently.
+> Called as a result of a [setNextPlayer](https://github.com/kapow-games/docs/wiki/Server-API-Reference#setnextplayerplayerid-roomid-successcb-failurecb) API call. Indicates who the next player to make the move is. You can compare this with the user's own player-id to check if it's his turn currently.
 
 ##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when a new/invited player joins/accepts an invitation to the room.
