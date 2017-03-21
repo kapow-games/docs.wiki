@@ -1,15 +1,25 @@
 These are APIs that are available to your client side code.
-##### startGameWithFriends(minimumNumberOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
+
+##### startSoloGame(<String> successCb, failureCb)
+>Returns an identifier which can be used to fetch the list of solo games available later. You can store this in your game-store for future use-cases.
+
+##### endSoloGame(successCb, failureCb)
+>Tells Kapow that the solo game is over, and the app will stop listing the game in its list of currently active rooms.
+
+##### startGame([player_1_id, player_2_id, ...], <Room> successCb, failureCb)
+>Creates a `Room` with the mentioned players, and sends out an invitation to all of them.
+
+##### startGameWithFriends(minimumNumberOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by the first two arguments.
 
-##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
+##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
-##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageId` in the `successCb`.
+##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageId` in the `successCb`. This can be of multiple types as mentioned in the documentation.
 
-##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/API-Reference#message) denoted by `messageid` in the `successCb`.
+##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
+> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageid` in the `successCb`.
 
 ##### invokeRPC('methodName', parameters, successCb, failureCb)
 
@@ -40,6 +50,12 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
   });
 ```
 
+##### sendEvent(<String> eventName, {'attribute': 'map'})
+>Sends out an analytics event to our servers. We'll provide a section in the Developer Dashboard where these can be queried and visualized.
+
+##### close()
+>Closes the web-view and sends the user to the home-screen of Kapow.
+
 #####  Stores
 > ##### gameStore.get(key, successCb, failureCb)
 > ##### gameStore.set(key, value, successCb, failureCb)
@@ -49,38 +65,44 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
 > ##### roomStore.set(key, value, successCb, failureCb)
 >> `roomStore` is used to store and retrieve data that is specific to a particular room.
 
-##### getUserInfo(<[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> successCb, failureCb)
+##### getUserInfo(<[`User`](https://github.com/kapow-games/docs/wiki/Objects#user)> successCb, failureCb)
 > Returns information regarding the user whose device the game is running on in the `successCb`.
 
-##### getRoomInfo(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
+##### getRoomInfo(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 > Returns information regarding the room in the `successCb`.
 
-##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
+##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
 
-##### onLoad(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)>)
-> Called when the game is loaded, along with a [`room`](https://github.com/kapow-games/docs/wiki/API-Reference#room) object (which can be `null` in case a room hasn’t been created yet).
+##### onLoad(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)>)
+> Called when the game is loaded, along with a [`room`](https://github.com/kapow-games/docs/wiki/Objects#room) object (which can be `null` in case a room hasn’t been created yet).
 
 ##### onPause()
-> Called when the game loses focus (the app is put in the background). This is an indicator for the game developer to persist the game’s state in the [`roomStore`](https://github.com/kapow-games/docs/wiki/API-Reference#roomStore).
+> Called when the game loses focus (the app is put in the background). This is an indicator for the game developer to persist the game’s state in the [`roomStore`](https://github.com/kapow-games/docs/wiki/Objects#roomStore).
 
 ##### onResume()
 > Called when the game gains focus.
 
-##### onGameEnd(<[`Outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome)>)
+##### onBackButtonPressed()
+> Called when the user presses the back-button.
+
+##### onGameEnd(<[`Outcome`](https://github.com/kapow-games/docs/wiki/Objects#outcome)>)
 > Called when the server signals the end of a game.
 
-##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+##### onTurnChange(player_id)
+> Called as a result of a `setNextPlayer` API call. Indicates who the next player to make the move is. You can compare this with the user's own player-id to check if it's his turn currently.
+
+##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when a new/invited player joins/accepts an invitation to the room.
 
-##### onPlayerLeft(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+##### onPlayerLeft(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when an existing player leaves.
 
-##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when an invited player rejects the invite.
 
-##### onMessageReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
+##### onMessageReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>)
 > Called when one of the players sends out game-data.
