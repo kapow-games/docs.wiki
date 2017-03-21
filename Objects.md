@@ -45,3 +45,20 @@
     'player_3_id': 3
 }
 ```
+#### Notification
+```
+{
+    'title': 'My Awesome Game',
+    'text': 'Hello, World!',
+    'buttons': [
+        {
+            'text': 'Ok',
+            'action': 'action'
+        },
+        {
+            'text': 'Cancel',
+            'action': 'action'
+        }
+    ]
+}
+```
