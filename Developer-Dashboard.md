@@ -4,6 +4,8 @@ On the developer dashboard, you have the option of either uploading the game as 
 
 During development, your developers can specify a URL where they have hosted your game. This can be set to the IP address of the developer's machine, and your developers can start a local web server to serve the code that they are currently working on. Then, each time they start the game inside the mobile app, it will display the latest code that is served by the web server on the developer's machine.
 
+Games that are leveraging Kapow's [server side APIs](https://github.com/kapow-games/docs/wiki/Server-API-Reference) will also need to provide a publicly accessible link to their `server.js` file that contains code that can be invoked remotely. Kapow does not poll this file for updates, so you will have to manually click on 'Save Changes' each time there's an update you'd like to reflect on the server side.
+
 ### Configuration
 #### Game URL
 > URL to the location where the game is hosted. Eg: `https://example.com/game/index.html`.
