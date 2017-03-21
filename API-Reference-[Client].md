@@ -1,4 +1,3 @@
-## Client
 These are APIs that are available to your client side code.
 ##### startGameWithFriends(minimumNumberOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by the first two arguments.
@@ -22,9 +21,9 @@ These are APIs that are available to your client side code.
 makeMove = function(move) {
   if (isValid(move)) {
     kapow.sendData(move);
-    return true;
+    kapow.return(true);
   } else {
-    return false;
+    kapow.return(false);
   }
 }
 ```
@@ -50,25 +49,6 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
 > ##### roomStore.set(key, value, successCb, failureCb)
 >> `roomStore` is used to store and retrieve data that is specific to a particular room.
 
-## Server
-These are APIs that can be accessed by your server JavaScript file.
-##### sendData(data, successCb, failureCb)
-> Broadcasts `data` to all players in the room. This triggers the [`onMessageReceived(message)`](https://github.com/kapow-games/docs/wiki/API-Reference#onmessagereceivedmessage) function for every player.
-
-##### lockRoom(successCb, failureCb)
-> Locks a room, preventing more players from joining. This is relevant in the case of games against random players, where the players explicitly express interest to starting a game although the room has not been filled with players yet.
-
-##### unlockRoom(successCb, failureCb)
-> Unlocks a room, leaving it open for players to join. This is relevant for games like Poker, where the gameplay allows for players to join and leave the table (/room) midway.
-
-##### kickPlayer(playerId, successCb, failureCb)
-> Removes the player identified by `playerId` from the room.
-
-##### endGame([`outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome), successCb, failureCb)
-> Broadcasts the [`outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome) within the room and saves it on Kapow servers.
-
-# Common
-These are APIs that are available to both client and server side code.
 ##### getUserInfo(<[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> successCb, failureCb)
 > Returns information regarding the user whose device the game is running on in the `successCb`.
 
@@ -80,10 +60,6 @@ These are APIs that are available to both client and server side code.
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
-
-### Client
-##### onMessageReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
-> Called when one of the players sends out game-data.
 
 ##### onLoad(<[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)>)
 > Called when the game is loaded, along with a [`room`](https://github.com/kapow-games/docs/wiki/API-Reference#room) object (which can be `null` in case a room hasn’t been created yet).
@@ -97,11 +73,6 @@ Note that each of these functions is to be defined inside the scope of a globall
 ##### onGameEnd(<[`Outcome`](https://github.com/kapow-games/docs/wiki/API-Reference#outcome)>)
 > Called when the server signals the end of a game.
 
-### Server
-##### onMessageDelivered(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
-> Called when data is delivered to the server, guaranteeing a broadcast.
-
-### Common
 ##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
 > Called when a new/invited player joins/accepts an invitation to the room.
 
@@ -110,6 +81,9 @@ Note that each of these functions is to be defined inside the scope of a globall
 
 ##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
 > Called when an invited player rejects the invite.
+
+##### onMessageReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/API-Reference#message)>)
+> Called when one of the players sends out game-data.
 
 ## Objects
 
