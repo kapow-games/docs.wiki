@@ -32,8 +32,8 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
-##### return(data)
-> Returns `data` as a response to the client that invoked the server side function.
+##### return(response, error)
+> Returns `data` as a response to the client that invoked the server side function. If there is an error, you can call `kapow.return(null, error)` to invoke the failure callback on the client.
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible game object.
