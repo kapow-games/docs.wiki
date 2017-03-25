@@ -14,7 +14,7 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### setNextPlayer(playerId, roomId, successCb, failureCb)
 > Tells every player in the room whose turn it is next. This triggers the `onTurnChanged(playerId)` function on the client side.
 
-##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks), successCb, failureCb)
+##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks), roomId, successCb, failureCb)
 > Broadcasts the [`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks) within the room as an `outcome` and saves it on Kapow servers.
 
 ##### sendNotification(playerId, notification, successCb, failureCb)
