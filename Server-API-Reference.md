@@ -1,3 +1,12 @@
+### Authentication
+Your server side code needs to define a publicly accessible `getToken` function that returns the token mentioned in the Developer Dashboard, as follows:
+```
+getToken = function() {
+  return 'super_secure_token';
+}
+```
+
+### APIs
 These are APIs that can be accessed by your server JavaScript file.
 ##### sendData(data, fromPlayerId, roomId, successCb, failureCb)
 > Broadcasts `data` to all players in the room on behalf of the specified player as a `move`. This triggers the [`onMessageReceived(message)`](https://github.com/kapow-games/docs/wiki/API-Reference#onmessagereceivedmessage) function for every player.
