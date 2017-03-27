@@ -1,12 +1,12 @@
 These are APIs that are available to your client side code.
 
-##### startSoloGame(<String> successCb, failureCb)
+##### startSoloGame(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Returns an identifier which can be used to fetch the list of solo games available later. You can store this in your game-store for future use-cases.
 
 ##### endSoloGame(successCb, failureCb)
 >Tells Kapow that the solo game is over, and the app will stop listing the game in its list of currently active rooms.
 
-##### startGame([player_1_id, player_2_id, ...], <Room> successCb, failureCb)
+##### startGame([player_1_id, player_2_id, ...], <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)>, failureCb)
 >Creates a `Room` with the mentioned players, and sends out an invitation to all of them.
 
 ##### startGameWithFriends(minimumNumbserOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
