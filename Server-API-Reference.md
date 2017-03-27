@@ -55,3 +55,6 @@ Note that each of these functions is to be defined inside the scope of a globall
 
 ##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
 > Called when an invited player rejects the invite.
+
+### Storage
+On demand, we'll provision a [DynamoDB](https://aws.amazon.com/dynamodb/) table for you that can be used for storing and retrieving data.
