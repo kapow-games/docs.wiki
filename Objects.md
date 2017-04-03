@@ -53,16 +53,16 @@
     'buttons': [
         {
             'text': 'Ok',
-            'action': 'action'
+            'url': 'action'
         },
         {
             'text': 'Cancel',
-            'action': 'action'
+            'url': 'action'
         }
     ]
 }
 ```
-##### Available `action`s:
+##### Available action `url`-s:
 * Open game: `kapow://game/open?gameId="gameId"`
 * Open a specific room: `kapow://room/open?roomId="roomId"`
 * Create a new room with a set of players: `kapow://room/create?gameId="gameId"&playerIds="[player_1_id,player_2_id]"`
