@@ -5,3 +5,4 @@
   * [Client](https://github.com/kapow-games/docs/wiki/Client-API-Reference)
   * [Server](https://github.com/kapow-games/docs/wiki/Server-API-Reference)
   * [Objects](https://github.com/kapow-games/docs/wiki/Objects)
+* [Debugging](https://github.com/kapow-games/docs/wiki/Debugging)
