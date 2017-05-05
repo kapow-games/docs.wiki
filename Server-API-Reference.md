@@ -32,8 +32,8 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### scheduleRpc(functionName, parameter, delayInMinutes, successCb, failureCb)
 > Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
 
-##### <[`User`](https://github.com/kapow-games/docs/wiki/API-Reference#user)> getUserInfo()
-> Returns information regarding the user who invoked the server side code.
+##### <[`String`]> getPlayerId()
+> Returns the identifier of the player who invoked the RPC.
 
 ##### <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> getRoomInfo()
 > Returns information regarding the room in whose context the server side code was invoked.
