@@ -1,7 +1,7 @@
 These are APIs that are available to your client side code.
 
 ##### startSoloGame(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
->Returns an identifier which can be used to fetch the list of solo games available later. You can store this in your game-store for future use-cases.
+>Returns a [`Room`](https://github.com/kapow-games/docs/wiki/Objects#room) generated offline. You can store this identifier in your game-store for future use-cases.
 
 ##### endSoloGame(successCb, failureCb)
 >Tells Kapow that the solo game is over, and the app will stop listing the game in its list of currently active rooms.
@@ -15,11 +15,10 @@ These are APIs that are available to your client side code.
 ##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
-##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageId` in the `successCb`. This can be of multiple types as mentioned in the documentation.
-
-##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
-> Returns a list of messages (of size `numberOfMessages`) that have been exchanged in the group before the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageid` in the `successCb`.
+#### History
+To fetch the moves that have been exchanged within a `Room` since the last time the game was open, either of the following two APIs can be used. Each returns a list of messages (`numberOfMessages` <= 25) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageId` in the `successCb`. This can be of multiple types as mentioned in the documentation. More messages can be fetched recursively.
+>##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
+>##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
 
 ##### invokeRPC('methodName', parameters, successCb, failureCb)
 
@@ -64,15 +63,16 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
 > ##### roomStore.get(key, successCb, failureCb)
 > ##### roomStore.set(key, value, successCb, failureCb)
 >> `roomStore` is used to store and retrieve data that is specific to a particular room.
+If the `key` is missing in store, `successCb` is invoked with a `null` value.
 
 ##### getUserInfo(<[`User`](https://github.com/kapow-games/docs/wiki/Objects#user)> successCb, failureCb)
 > Returns information regarding the user whose device the game is running on in the `successCb`.
 
 ##### getRoomInfo(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
-> Returns information regarding the room in the `successCb`.
+> Returns information regarding the room in the `successCb`. If a `room` has not been created, the `successCb` is called with `null`.
 
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)> successCb, failureCb)
-> Returns information regarding the player denoted by `playerId` in the `successCb`.
+> Returns information regarding the player, denoted by `playerId` in the `successCb`.
 
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
