@@ -60,7 +60,9 @@ Note that each of these functions is to be defined inside the scope of a globall
 On demand, we'll provision a [DynamoDB](https://aws.amazon.com/dynamodb/) table or a MySQL database for you that can be used for storing and retrieving data.
 
 ### Libraries
-These third-party libraries are at your disposal with the same names:
+These third-party libraries are at your disposal:
 * [request](https://github.com/request/request)
 * [sql](https://github.com/mysqljs/mysql)
   * Note: Kapow will perform the `createConnection` and `end` calls, you can use the library within your code to store/retrieve data without bothering about the connection setup/tear-down.
+
+You can include them with a `require('mysql')` command.
