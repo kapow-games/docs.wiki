@@ -21,6 +21,7 @@
 {
     roomId: "room_identifier",
     state: "locked"/"unlocked",
+    nextPlayerId: "nextPlayer@kapow.games",
     players: [
         ...
     ]
@@ -31,7 +32,7 @@
 ```
 {
     messageId: "12381239182312",
-    type: move / outcome / turn_change / affiliation_change
+    type: move / outcome / turn_change / affiliation_change / lock_status_change
     data: {...} / [...]
     senderId: player_id
 }
