@@ -17,6 +17,7 @@ These are APIs that are available to your client side code.
 
 #### History
 To fetch the moves that have been exchanged within a `Room` since the last time the game was open, either of the following two APIs can be used. Each returns a list of messages (`numberOfMessages` <= 25) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageId` in the `successCb`. This can be of multiple types as mentioned in the documentation. More messages can be fetched recursively.
+In case you do not have a `messageId` to pass, you can pass `null` instead to get history from the beginning.
 >##### fetchHistorySince(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
 >##### fetchHistoryBefore(messageId, numberOfMessages, \<List<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>> successCb, failureCb)
 
