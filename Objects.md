@@ -32,7 +32,7 @@
 ```
 {
     messageId: "12381239182312",
-    type: move / outcome / turn_change / affiliation_change / lock_status_change
+    type: move / outcome / turn_change / affiliation_change / room_lock_status
     data: {...} / [...]
     senderId: player_id
 }
