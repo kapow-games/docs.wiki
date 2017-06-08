@@ -50,7 +50,7 @@ kapow.invokeRPC('makeMove', move, function(wasSuccessful) {
   });
 ```
 
-##### sendEvent(<String> eventName, {'attribute': 'map'})
+##### analytics.sendEvent(<String> eventName, {'attribute': 'map'})
 >Sends out an analytics event to our servers. We'll provide a section in the Developer Dashboard where these can be queried and visualized.
 
 ##### close()
