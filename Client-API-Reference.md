@@ -15,6 +15,15 @@ These are APIs that are available to your client side code.
 ##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Creates a room with `attributes`, a valid JSON object that'll be used to match players. Eg: `{'difficultyLevel': 'medium'}`. When another player tries to start a game against random players with the same set of `attributes`, Kapow will add that player to this room.
 
+##### invitePlayers(minimumNumberOfPlayers, maximumNumberOfPlayers, <Room> successCb, failureCb)
+Will display the native overlay to select and add players to the room. Will return the updated `Room` in the success callback.
+
+##### rematch(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
+>Creates a new `Room` with the same set of players as there are in the existing one, and sends out an invitation to all of them, ensuring that even if all players in the room request for a rematch simultaneously, only a single `Room` is created for all of them.
+
+##### unloadRoom(successCb, failureCb)
+>Unloads the context of a `Room` from the WebView, removing access to all room specific APIs and detaching all related lifecycle callbacks. To be used when the user clicks on `Start a new game` while waiting to get matched with a random opponent/shares an invite link and no one has joined yet.
+
 #### History
 To fetch the moves that have been exchanged within a `Room` since the last time the game was open, either of the following two APIs can be used. Each returns a list of messages (`numberOfMessages` <= 25) that have been exchanged in the group since the [`message`](https://github.com/kapow-games/docs/wiki/Objects#message) denoted by `messageId` in the `successCb`. This can be of multiple types as mentioned in the documentation. More messages can be fetched recursively.
 In case you do not have a `messageId` to pass, you can pass `null` instead to get history from the beginning.
@@ -75,6 +84,9 @@ If the `key` is missing in store, `successCb` is invoked with a `null` value.
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)> successCb, failureCb)
 > Returns information regarding the player, denoted by `playerId` in the `successCb`.
 
+##### social.share(text, medium ('facebook'/'twitter'/null), successCb, failureCb)
+Shares the `text` on the selected `medium`. If the `medium` is `null` / `undefined`, the app will display the generic share dialog.
+
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
 
@@ -107,3 +119,9 @@ Note that each of these functions is to be defined inside the scope of a globall
 
 ##### onMessageReceived(<[`Message`](https://github.com/kapow-games/docs/wiki/Objects#message)>)
 > Called when one of the players sends out game-data.
+
+##### onRoomLockStatusChange(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)>)
+> Called when the room's lock status changes.
+
+##### onGameExpiry()
+> Called when the invite to a friend/random opponent expires. The room will be closed post this.
