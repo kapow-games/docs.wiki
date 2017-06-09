@@ -21,6 +21,7 @@
 {
     roomId: "room_identifier",
     state: "locked"/"unlocked",
+    type: "solo" (will be absent if it is not solo)
     nextPlayerId: "nextPlayer@kapow.games",
     players: [
         ...
