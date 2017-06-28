@@ -105,7 +105,7 @@ Note that each of these functions is to be defined inside the scope of a globall
 ##### onGameEnd(<[`Outcome`](https://github.com/kapow-games/docs/wiki/Objects#outcome)>)
 > Called when the server signals the end of a game.
 
-##### onTurnChange(player_id)
+##### onTurnChange(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called as a result of a [setNextPlayer](https://github.com/kapow-games/docs/wiki/Server-API-Reference#setnextplayerplayerid-roomid-successcb-failurecb) API call. Indicates who the next player to make the move is. You can compare this with the user's own player-id to check if it's his turn currently.
 
 ##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
