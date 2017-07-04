@@ -7,6 +7,7 @@
     affiliation: invited/accepted/left/rejected/unknown
 }
 ```
+You can append `height` and `width` as query parameters to the `profileImage` URL to fetch the image in a specified resolution. Eg: `https://example.com/photo.jpg?height=200&width=200`.
 
 #### User
 ```
