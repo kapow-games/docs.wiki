@@ -100,7 +100,7 @@ Note that each of these functions is to be defined inside the scope of a globall
 > Called when the game gains focus.
 
 ##### onBackButtonPressed()
-> Called when the user presses the back-button.
+> Called when the user presses the back-button. Please return `true` if you are handling this particular event on your own. If not, Kapow will close the web-view.
 
 ##### onGameEnd(<[`Outcome`](https://github.com/kapow-games/docs/wiki/Objects#outcome)>)
 > Called when the server signals the end of a game.
