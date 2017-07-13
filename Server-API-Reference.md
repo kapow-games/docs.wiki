@@ -32,6 +32,9 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### scheduleRpc(functionName, parameter, delayInMinutes, successCb, failureCb)
 > Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
 
+##### scheduleRpcInRoom(roomId, functionName, parameter, delayInMinutes, successCb, failureCb)
+> Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes, in the context of the room specified by `roomId`. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
+
 ##### <[`String`]> getPlayerId()
 > Returns the identifier of the player who invoked the RPC.
 
