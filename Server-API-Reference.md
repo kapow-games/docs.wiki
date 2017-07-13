@@ -35,8 +35,10 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### <[`String`]> getPlayerId()
 > Returns the identifier of the player who invoked the RPC.
 
-##### <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> getRoomInfo()
+##### <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> getRoomInfo(successCb, failureCb)
 > Returns information regarding the room in whose context the server side code was invoked.
+> If `successCb` is passed then it fetches the playerInfo and returns the response in `playerInfo` and executes `successCb`.
+> in case of any of the playerInfo details are not found it executes the `failureCb` and returns its response.
 
 ##### getPlayerInfo(playerId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
