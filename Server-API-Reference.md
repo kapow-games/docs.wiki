@@ -29,10 +29,10 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### sendNotification(playerId, notification, successCb, failureCb)
 > Sends [`notification`](https://github.com/kapow-games/docs/wiki/Objects#notification) to the specified player.
 
-##### scheduleRpc(functionName, parameter, delayInMinutes, successCb, failureCb)
+##### rpc.schedule(functionName, parameter, delayInMinutes, successCb, failureCb)
 > Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
 
-##### scheduleRpcInRoom(roomId, functionName, parameter, delayInMinutes, successCb, failureCb)
+##### rpc.scheduleForRoom(roomId, functionName, parameter, delayInMinutes, successCb, failureCb)
 > Schedules invocation of a function referenced by `functionName` in your server side code, within a globally defined `game` object, with the specified `parameter`, after the specified time delay in minutes, in the context of the room specified by `roomId`. It's equivalent to invoking `game.functionName(parameter)` after a set-timeout.
 
 ##### <[`String`]> getPlayerId()
