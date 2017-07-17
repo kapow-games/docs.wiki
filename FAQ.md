@@ -24,8 +24,15 @@ Every time your `onPause` function is called, you should dump the entire game st
 
 ***
 
-#### Q. How do I manage turns and timeouts?
-Pseudo-code on the server side as follows:
+#### Q. How do I manage turns and nudges?
+On the server side:
+1. Validate and broadcast the move the client sent you.
+2. Store the timestamp at which the move was made by the player in the DB, in a table where a combination of `room_id` and `player_id` is the primary key.
+3. Set the next player id to the opponent's ID.
+4. Schedule an RPC to be invoked after a specific period of time, for a function, which when invoked checks if the player has made a move between the time when the RPC was scheduled, and the time it was actually called.
+5. If he has not made a move within the duration, send a notification.
+
+Pseudo-code:
 ```javascript
 game.broadcastMove = function(data) {
   if (!isValid(data.move)) {
@@ -41,7 +48,9 @@ game.broadcastMove = function(data) {
       kapow.setNextPlayerId(opponentId, function(success) {
           kapow.rpc.scheduleForRoom(roomId, 'notifyIfNecessary', {
             'playerId': opponentId
-          }, function(success) {
+          }, 
+          ALLOWED_INACTIVITY_DURATION,
+          function(success) {
             kapow.return(success);
           }, function(failure) {
             kapow.return(null, failure);
