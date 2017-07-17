@@ -1,0 +1,117 @@
+#### Q. What's the format to be followed for sending game states?
+Pseudo-code on the client side as follows:
+```javascript
+game.makeMove = function(move) {
+  showProgressDialog();
+  kapow.invokeRpc('validateAndBroadcastMove', move, function(success) {
+    hideProgressDialog();
+    updateMoveOnUi(move);
+  }, function(error) {
+    hideProgressDialog();
+    if (error.cause == 'network_timeout') {
+      showRetryDialog();
+    } else {
+      showGenericErrorDialog();
+    }
+  });
+}
+```
+
+***
+
+#### Q. How do I restore the game state after the game was paused?
+Every time your `onPause` function is called, you should dump the entire game state into the `roomStore`, and in `onLoad` or `onResume`, fetch this from the `roomStore` and setup the interface appropriately. In addition to this, you should also call `fetchHistorySince` with the last `messageId` you have seen.
+
+***
+
+#### Q. How do I manage turns and timeouts?
+Pseudo-code on the server side as follows:
+```javascript
+game.broadcastMove = function(data) {
+  if (!isValid(data.move)) {
+    kapow.return(null, {
+      "cause": "invalid_move"
+    });
+    return;
+  }
+
+  kapow.sendData(data.move, function(success) {
+      var timestamp = Math.floor(Date.now() / 100);
+      db.storeTimestampAtWhichLastMoveWasPlayed(kapow.getRoomInfo().roomId, data.playerId, timestamp);
+      kapow.setNextPlayerId(opponentId, function(success) {
+          kapow.rpc.scheduleForRoom(roomId, 'notifyIfNecessary', {
+            'playerId': opponentId
+          }, function(success) {
+            kapow.return(success);
+          }, function(failure) {
+            kapow.return(null, failure);
+          });
+        },
+        function(failure) {
+          kapow.return(null, failure);
+        });
+    },
+    function(failure) {
+      kapow.return(null, failure);
+    });
+}
+
+game.notifyIfNecessary = function(data) {
+  db.getTimestampAtWhichLastMoveWasPlayed(kapow.getRoomInfo().roomId, data.playerId, function(timestamp) {
+    var currentTimestamp = Math.floor(Date.now() / 100);
+    var hasPlayerMovedInRoomSinceTimestamp = (currentTimestamp - timestamp) < ALLOWED_INACTIVITY_DURATION;
+    if (!hasPlayerMovedInRoomSinceTimestamp) {
+      var notification = {
+        'title': "Awesome Game",
+        'text': "Play your turn!",
+        'buttons': [{
+          'text': 'Play',
+          'action': 'kapow://room/open?roomId=' + kapow.getRoomInfo().roomId
+        }]
+      };
+      kapow.sendNotification(data.playerId, notification, function() {
+          kapow.return("success");
+        },
+        function(error) {
+          kapow.return(null, error);
+        });
+    }
+  });
+
+}
+
+db.storeTimestampAtWhichLastMoveWasPlayed = function(roomId, playerId, timestamp) {
+  var sql = mysql.createConnection({
+    host: process.env.RDS_ENDPOINT,
+    user: 'username',
+    password: 'password',
+    database: 'db_name'
+  });
+  sql.connect();
+  sql.query('INSERT INTO `moves` (`room_id`, `player_id`, `timestamp`) VALUES ('
+    roomId + ',' + playerId + ',' + timestamp + ') ON DUPLICATE KEY UPDATE ' +
+    '`room_id`=values(`room_id`),' +
+    '`player_id`=values(`player_id`),' +
+    '`timestamp`=values(`timestamp`);');
+
+  sql.end();
+}
+
+db.getTimestampAtWhichLastMoveWasPlayed = function(roomId, playerId, callback) {
+  var sql = mysql.createConnection({
+    host: process.env.RDS_ENDPOINT,
+    user: 'username',
+    password: 'password',
+    database: 'db_name'
+  });
+  sql.connect();
+  sql.query('SELECT `timestamp` FROM `moves` WHERE `room_id`="' + roomId + '" AND `player_id`="' + playerId + '";',
+    function(error, results, fields) {
+      callback(results[0].timestamp);
+    }
+  );
+  sql.end();
+}
+```
+
+***
