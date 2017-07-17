@@ -24,7 +24,7 @@ Every time your `onPause` function is called, you should dump the entire game st
 
 ***
 
-#### Q. How do I manage turns and nudges?
+#### Q. How do I manage turns, nudges and turn-expiry?
 On the server side:
 1. Validate and broadcast the move the client sent you.
 2. Store the timestamp at which the move was made by the player in the DB, in a table where a combination of `room_id` and `player_id` is the primary key.
@@ -32,7 +32,9 @@ On the server side:
 4. Schedule an RPC to be invoked after a specific period of time, for a function, which when invoked checks if the player has made a move between the time when the RPC was scheduled, and the time it was actually called.
 5. If he has not made a move within the duration, send a notification.
 
-Pseudo-code:
+Turn expiry works on the same principles, except that you call `kapow.endGame()` instead of sending out this notification.
+
+Pseudo-code for implementing nudges:
 ```javascript
 game.broadcastMove = function(data) {
   if (!isValid(data.move)) {
