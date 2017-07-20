@@ -51,6 +51,7 @@ You can append `height` and `width` as query parameters to the `profileImage` UR
 #### Notification
 ```
 {
+    'id': '{roomId}_{playerId}', // Optional
     'title': 'My Awesome Game',
     'text': 'Hello, World!',
     'buttons': [
@@ -65,6 +66,10 @@ You can append `height` and `width` as query parameters to the `profileImage` UR
     ]
 }
 ```
+`id` is an optional attribute, which when specified, will overwrite a previous notification sent to the player with the same `id`. If unspecified, Kapow will create a new notification for the player.
+
+For example, if you've to send a nudge or turn-change notification to a player in a room, it would make sense to use an identifier like `{roomId}_{playerId}` which will over-write a previous notification for the same player if there was one.
+
 ##### Available `action`s:
 * Open game: `kapow://game/open?gameId=<gameId>`
 * Open a specific room: `kapow://room/open?roomId=<roomId>`
