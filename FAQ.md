@@ -51,7 +51,7 @@ game.broadcastMove = function(data) {
           kapow.rpc.scheduleForRoom(roomId, 'notifyIfNecessary', {
             'playerId': opponentId
           }, 
-          Math.floor(ALLOWED_INACTIVITY_DURATION_IN_MILLIS/1000),
+          ALLOWED_INACTIVITY_DURATION_IN_SECONDS,
           function(success) {
             kapow.return(success);
           }, function(failure) {
