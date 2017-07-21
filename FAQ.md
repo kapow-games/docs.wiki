@@ -45,13 +45,13 @@ game.broadcastMove = function(data) {
   }
 
   kapow.sendData(data.move, function(success) {
-      var timestamp = Math.floor(Date.now() / 100);
+      var timestamp = Date.now();
       db.storeTimestampAtWhichLastMoveWasPlayed(kapow.getRoomInfo().roomId, data.playerId, timestamp);
       kapow.setNextPlayerId(opponentId, function(success) {
           kapow.rpc.scheduleForRoom(roomId, 'notifyIfNecessary', {
             'playerId': opponentId
           }, 
-          Math.floor(ALLOWED_INACTIVITY_DURATION_IN_MILLIS/100),
+          Math.floor(ALLOWED_INACTIVITY_DURATION_IN_MILLIS/1000),
           function(success) {
             kapow.return(success);
           }, function(failure) {
@@ -69,7 +69,7 @@ game.broadcastMove = function(data) {
 
 game.notifyIfNecessary = function(data) {
   db.getTimestampAtWhichLastMoveWasPlayed(kapow.getRoomInfo().roomId, data.playerId, function(timestamp) {
-    var currentTimestamp = Math.floor(Date.now() / 100);
+    var currentTimestamp = Date.now();
     var hasPlayerMovedInRoomSinceTimestamp = (currentTimestamp - timestamp) < ALLOWED_INACTIVITY_DURATION_IN_MILLIS;
     if (!hasPlayerMovedInRoomSinceTimestamp) {
       var notification = {
