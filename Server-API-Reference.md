@@ -1,11 +1,3 @@
-### Authentication
-Your server side code needs to define a publicly accessible `getToken` function that returns the token mentioned in the Developer Dashboard, as follows:
-```
-getToken = function() {
-  return 'super_secure_token';
-}
-```
-
 ### APIs
 These are APIs that can be accessed by your server JavaScript file.
 ##### sendData(data, fromPlayerId, roomId, successCb, failureCb)
