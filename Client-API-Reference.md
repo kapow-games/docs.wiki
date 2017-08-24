@@ -9,7 +9,7 @@ These are APIs that are available to your client side code.
 ##### startGame([player_1_id, player_2_id, ...], <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)>, failureCb)
 >Creates a `Room` with the mentioned players, and sends out an invitation to all of them.
 
-##### startGameWithFriends(minimumNumbserOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
+##### startGameWithFriends(minimumNumberOfPlayers, maximumNumberOfPlayers, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Pops up an overlay asking the user to select a specific number of his friends to start a game with, indicated by the first two arguments.
 
 ##### startGameWithRandomPlayers(attributes, <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
