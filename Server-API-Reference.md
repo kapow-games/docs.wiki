@@ -1,6 +1,9 @@
 These are APIs that can be accessed by your server JavaScript file.
-##### sendData(data, fromPlayerId, roomId, successCb, failureCb)
+##### game.sendData(data, fromPlayerId, roomId, successCb, failureCb)
 > Broadcasts `data` to all players in the room on behalf of the specified player as a `move`. This triggers the [`onMessageReceived(message)`](https://github.com/kapow-games/docs/wiki/API-Reference#onmessagereceivedmessage) function for every player.
+
+##### game.sendTurn(data, roomId, fromPlayerId, nextPlayerId, notification, successCb, failureCb)
+> Broadcasts `data` to all players in the room on behalf of `fromPlayerId` as a `move` (triggering the [`onMessageReceived(message)`](https://github.com/kapow-games/docs/wiki/API-Reference#onmessagereceivedmessage) function for every player), sets the next player to `nextPlayerId`, and sends him a [`notification`](https://github.com/kapow-games/docs/wiki/Objects#notification) if specified. If you want to skip the part where Kapow sends the next player a notification, you can pass `null` in place of the `notification` parameter.
 
 ##### lockRoom(roomId, successCb, failureCb)
 > Locks a room, preventing more players from joining. This is relevant in the case of games against random players, where the players explicitly express interest to starting a game although the room has not been filled with players yet.
