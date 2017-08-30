@@ -32,7 +32,7 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### <[`String`]> getPlayerId()
 > Returns the identifier of the player who invoked the RPC.
 
-##### <[`Room`](https://github.com/kapow-games/docs/wiki/API-Reference#room)> getRoomInfo()
+##### <[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> getRoomInfo()
 > Returns information regarding the room in whose context the server side code was invoked.
 > The returned object will contain an array called `playerInfos` which will contain a list of [`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player) objects and an array called `players` which will contain a list of player-ids.
 
