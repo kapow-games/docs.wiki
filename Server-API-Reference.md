@@ -20,6 +20,9 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks), roomId, successCb, failureCb)
 > Broadcasts the [`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks) within the room as an `outcome` and saves it on Kapow servers.
 
+##### game.end([`outcome`](https://github.com/kapow-games/docs/wiki/Objects#outcome), roomId, successCb, failureCb)
+> Broadcasts the [`outcome`](https://github.com/kapow-games/docs/wiki/Objects#outcome) within the room and saves it on Kapow servers.
+
 ##### sendNotification(playerId, notification, successCb, failureCb)
 > Sends [`notification`](https://github.com/kapow-games/docs/wiki/Objects#notification) to the specified player.
 
