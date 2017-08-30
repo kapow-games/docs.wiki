@@ -48,6 +48,21 @@ You can append `height` and `width` as query parameters to the `profileImage` UR
     'player_3_id': 3
 }
 ```
+
+#### Outcome
+```
+{
+    'type': 'result'/'resignation'/'draw'/'timeout'
+    'ranks': {
+        'player_1_id': 1,
+        'player_2_id': 2
+    },
+    'data': {
+        'extraData': 'toBeBroadcasted'
+    }
+}
+```
+
 #### Notification
 ```
 {
