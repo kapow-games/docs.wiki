@@ -62,6 +62,7 @@ You can append `height` and `width` as query parameters to the `profileImage` UR
     }
 }
 ```
+`type` is to be set to `result` in case there was a conclusive outcome (win/loss).
 
 #### Notification
 ```
