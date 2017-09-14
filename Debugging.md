@@ -6,8 +6,7 @@
   * Useful links: 
     * Genymotion (Android emulator): https://www.genymotion.com/fun-zone/
 
-* Install Kapow beta (https://betas.to/s4xApv6Z)
-
+* Install Kapow beta (https://betas.to/qqmYhdCH) 
 * Sign in to the app
   * Launch the app and enter your details and OTP sent to your mobile number
 
