@@ -74,6 +74,17 @@ You can append `height` and `width` as query parameters to the `profileImage` UR
     }
 }
 ```
+For a string like `{player} cleared level {level} with {starCount} stars.`, the `FeedPost` will look like:
+```
+{
+    'playerId': 'dave@kapow.games',
+    'templateValues': {
+        'player': 'Dave',
+        'level': '10',
+        'starCount': 3
+    }
+}
+```
 
 #### Notification
 ```
