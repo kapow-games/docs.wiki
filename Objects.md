@@ -64,6 +64,17 @@ You can append `height` and `width` as query parameters to the `profileImage` UR
 ```
 `type` is to be set to `result` in case there was a conclusive outcome (win/loss).
 
+#### FeedPost
+```
+{
+    'playerId': 'player@kapow.games',
+    'templateValues': {
+        "templateKey1": "value1",
+        "templateKey2": "value2"
+    }
+}
+```
+
 #### Notification
 ```
 {
