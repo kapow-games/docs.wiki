@@ -42,7 +42,7 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### getPlayerInfo(playerId, roomId, <[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
-##### feeds.post(<[`FeedPost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost), successCb, failureCb)
+##### feeds.post([`feedpost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost), successCb, failureCb)
 > Applies the passed [`FeedPost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost) object's values to the game specific template, and publishes it to the specified player's feed.
 
 ##### return(response, error)
