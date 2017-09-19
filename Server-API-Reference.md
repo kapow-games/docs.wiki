@@ -43,7 +43,7 @@ These are APIs that can be accessed by your server JavaScript file.
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
 
 ##### feeds.post([`feedpost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost), successCb, failureCb)
-> Applies the passed [`FeedPost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost) object's values to the game specific template, and publishes it to the specified player's feed.
+> Applies the passed [`FeedPost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost) object's `templateValues` to the game specific template, and publishes it to the specified player's feed.
 
 ##### return(response, error)
 > Returns `data` as a response to the client that invoked the server side function. If there is an error, you can call `kapow.return(null, error)` to invoke the failure callback on the client.
