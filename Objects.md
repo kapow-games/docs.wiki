@@ -91,20 +91,19 @@ For a string like `{player} cleared level {level} with {starCount} stars.`, the 
 {
     'playerId': 'player@kapow.games',
     'scores': {
-        'gold': 50,
-        'points': 100,
-        'time': 43.21 
+        'metricName': value,
+        'anotherMetric': anotherValue
     }
 }
 ```
-For a string like `{player} cleared level {level} with {starCount} stars.`, the `FeedPost` will look like:
+For a game that measures metrics like `gold`, `points`, and `time` for each game instance this is what the `Scores` object would look like:
 ```
 {
-    'playerId': 'dave@kapow.games',
-    'templateValues': {
-        'player': 'Dave',
-        'level': '10',
-        'starCount': 3
+    'playerId': 'player@kapow.games',
+    'scores': {
+        'gold': 50,
+        'points': 100,
+        'time': 43.21 
     }
 }
 ```
