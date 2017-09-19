@@ -39,8 +39,11 @@ These are APIs that can be accessed by your server JavaScript file.
 > Returns information regarding the room in whose context the server side code was invoked.
 > The returned object will contain an array called `playerInfos` which will contain a list of [`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player) objects and an array called `players` which will contain a list of player-ids.
 
-##### getPlayerInfo(playerId, roomId, <[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)> successCb, failureCb)
+##### getPlayerInfo(playerId, roomId, <[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)> successCb, failureCb)
 > Returns information regarding the player denoted by `playerId` in the `successCb`.
+
+##### feeds.post(<[`FeedPost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost), successCb, failureCb)
+> Applies the passed [`FeedPost`](https://github.com/kapow-games/docs/wiki/Objects#feedpost) object's values to the game specific template, and publishes it to the specified player's feed.
 
 ##### return(response, error)
 > Returns `data` as a response to the client that invoked the server side function. If there is an error, you can call `kapow.return(null, error)` to invoke the failure callback on the client.
