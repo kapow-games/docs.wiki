@@ -87,6 +87,16 @@ If the `key` is missing in store, `successCb` is invoked with a `null` value.
 ##### social.share(text, medium ('facebook'/'twitter'/null), successCb, failureCb)
 Shares the `text` on the selected `medium`. If the `medium` is `null` / `undefined`, the app will display the generic share dialog.
 
+##### boards.display(parameters)
+`parameters` is an object that defines the `metric` and the `interval`. For example:
+```
+{
+  'metric': 'coins',
+  'interval': 'daily'
+}
+```
+Possible values for `interval` are: `daily`/`weekly`/`monthly`/`alltime`.
+
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
 
