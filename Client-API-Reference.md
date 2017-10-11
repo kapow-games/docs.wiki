@@ -102,6 +102,7 @@ Note that each of these functions is to be defined inside the scope of a globall
 
 ##### onLoad(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)>)
 > Called when the game is loaded, along with a [`room`](https://github.com/kapow-games/docs/wiki/Objects#room) object (which can be `null` in case a room hasn’t been created yet).
+> Your game's code should only start executing from this point. Treat this as the equivalent of `document.onload`.
 
 ##### onPause()
 > Called when the game loses focus (the app is put in the background). This is an indicator for the game developer to persist the game’s state in the [`roomStore`](https://github.com/kapow-games/docs/wiki/Objects#roomStore).
