@@ -126,3 +126,75 @@ db.getTimestampAtWhichLastMoveWasPlayed = function(roomId, playerId, callback) {
 ```
 
 ***
+
+#### Q. How do I implement leaderboards?
+##### Step 1:
+Create a Board from the game details section of the [Developer Dashboard](https://dev.kapow.games).
+
+<a href="https://f.kapowcdn.com/dafe7f11508494656856d83c"><img src="https://f.kapowcdn.com/dafe7f11508494656856d83c" height="300" width="200" ></a>
+
+
+Parmeters:
+* Display Name: Title of the metric which will be shown on the Scoreboards interface in-app
+* Metric Name: Variable for which you'll be posting the scores for
+* Intervals: Intervals for which you want the scoreboards to be re-computed
+* Sorting Order: The order in which the posted metrics should be sorted
+* Addable Metric: Whether Kapow should add up each posted score
+##### Step 2:
+Add a function in your `server.js` as follows:
+```javascript
+game.validateAndPostScores = function(score) {
+  var playerId = score.playerId;
+  var coins = score.coins;
+  if (isValidScore(score)) { // Perform sanity checks to ensure that the score is achievable
+    kapow.boards.postScores({
+      'playerId': playerId,
+      'scores': {
+        'total_coins': coins
+      }
+    }, function() {
+      kapow.return("success");
+    }, function(error) {
+      console.error(error);
+      kapow.return(null, error);
+    });
+  } else {
+    kapow.return(null, {
+      "error": "invalid_score"
+    });
+  }
+}
+```
+##### Step 3:
+Each time a player finishes a level, send the score to your server to be posted:
+```javascript
+game.onLevelEnd = function(coins) {
+  kapow.getUserInfo(function(user) {
+    kapow.rpc.invoke({
+      functionName: 'validateAndPostScores',
+      parameters: {
+        'coins': coins,
+        'playerId': user.player.id
+      },
+      invokeLazily: true
+    });
+  });
+}
+```
+##### Step 4:
+Finally, to display the following interface within the game:
+
+<a href="https://f.kapowcdn.com/dafe7f1150849460878b5dcb"><img src="https://f.kapowcdn.com/dafe7f1150849460878b5dcb" height="350" width="200" ></a>
+
+```javascript
+game.showScoreboard = function() {
+  kapow.boards.displayScoreboard({
+    {
+      metric: 'total_coins',
+      interval: 'weekly'
+    }
+  });
+}
+```
+
+***
