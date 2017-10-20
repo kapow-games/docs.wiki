@@ -134,7 +134,7 @@ Create a Board from the game details section of the [Developer Dashboard](https:
 <a href="https://f.kapowcdn.com/dafe7f11508494656856d83c"><img src="https://f.kapowcdn.com/dafe7f11508494656856d83c" height="300" width="200" ></a>
 
 
-Parmeters:
+Parameters:
 * Display Name: Title of the metric which will be shown on the Scoreboards interface in-app
 * Metric Name: Variable for which you'll be posting the scores for
 * Intervals: Intervals for which you want the scoreboards to be re-computed
