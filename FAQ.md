@@ -196,5 +196,10 @@ game.showScoreboard = function() {
   });
 }
 ```
+Possible values for interval are:
+* `daily`
+* `weekly`
+* `monthly`
+* `alltime`
 
 ***
