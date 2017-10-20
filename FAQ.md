@@ -191,7 +191,7 @@ game.showScoreboard = function() {
   kapow.boards.displayScoreboard({
     {
       metric: 'total_coins',
-      interval: 'weekly'
+      interval: 'alltime'
     }
   });
 }
