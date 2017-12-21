@@ -87,7 +87,7 @@ If the `key` is missing in store, `successCb` is invoked with a `null` value.
 ##### social.share(text, medium ('facebook'/'twitter'/null), successCb, failureCb)
 Shares the `text` on the selected `medium`. If the `medium` is `null` / `undefined`, the app will display the generic share dialog.
 
-##### boards.display(parameters)
+##### boards.displayScoreboard(parameters)
 `parameters` is an object that defines the `metric` and the `interval`. For example:
 ```
 {
