@@ -48,6 +48,9 @@ These are APIs that can be accessed by your server JavaScript file.
 ##### boards.postScores([`scores`](https://github.com/kapow-games/docs/wiki/Objects#scores), successCb, failureCb)
 > Posts the passed set of scores to Kapow's leaderboards for the specified player.
 
+##### analytics.sendEvent(<String> eventName, {'attribute': 'map'})
+> Sends out an analytics event to our servers. We'll provide a section in the Developer Dashboard where these can be queried and visualized.
+
 ##### return(response, error)
 > Returns `data` as a response to the client that invoked the server side function. If there is an error, you can call `kapow.return(null, error)` to invoke the failure callback on the client.
 
