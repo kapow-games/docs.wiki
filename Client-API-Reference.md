@@ -21,6 +21,16 @@ Will display the native overlay to select and add players to the room. Will retu
 ##### rematch(<[`Room`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
 >Creates a new `Room` with the same set of players as there are in the existing one, and sends out an invitation to all of them, ensuring that even if all players in the room request for a rematch simultaneously, only a single `Room` is created for all of them.
 
+##### displayActiveRooms()
+>Displays a pop up that shows the list of active rooms, ones where the game hasn't ended yet, that the user is a part of.
+
+##### getActiveRooms(<[`Rooms`](https://github.com/kapow-games/docs/wiki/Objects#room)> successCb, failureCb)
+>Returns the list of active rooms, ones where the game hasn't ended yet, that the user is a part of.
+
+##### loadRoom(roomId, successCb, failureCb)
+>Loads the context of a `Room` indicated by the `roomId` to the WebView, granting access to all room specific APIs and attaching all related lifecycle callbacks.
+>For example: Call this when you want to take the user to the last room he was a part of (as fetched from `getActiveRooms`) on game load.
+
 ##### unloadRoom(successCb, failureCb)
 >Unloads the context of a `Room` from the WebView, removing access to all room specific APIs and detaching all related lifecycle callbacks. To be used when the user clicks on `Start a new game` while waiting to get matched with a random opponent/shares an invite link and no one has joined yet.
 
