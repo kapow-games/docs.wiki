@@ -105,7 +105,7 @@ db.storeTimestampAtWhichLastMoveWasPlayed = function(roomId, playerId, timestamp
     '`player_id`=values(`player_id`),' +
     '`timestamp`=values(`timestamp`);');
 
-  sql.end();
+  sql.destroy();
 }
 
 db.getTimestampAtWhichLastMoveWasPlayed = function(roomId, playerId, callback) {
@@ -121,7 +121,7 @@ db.getTimestampAtWhichLastMoveWasPlayed = function(roomId, playerId, callback) {
       callback(results[0].timestamp);
     }
   );
-  sql.end();
+  sql.destroy();
 }
 ```
 
