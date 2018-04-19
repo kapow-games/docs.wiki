@@ -19,6 +19,11 @@ game.makeMove = function(move) {
 
 ***
 
+#### Q. How do I save the game state on receiving `onPause` event?
+Every time your `onPause` function is called, you should dump the entire game state into the `roomStore`. This can include the last messageId that you have seen and processed to render on UI. Make sure you are not saving messageId before processing it.
+
+***
+
 #### Q. How do I restore the game state after the game was paused?
 Every time your `onPause` function is called, you should dump the entire game state into the `roomStore`, and in `onLoad` or `onResume`, fetch this from the `roomStore` and setup the interface appropriately. In addition to this, you should also call `fetchHistorySince` with the last `messageId` you have seen.
 
