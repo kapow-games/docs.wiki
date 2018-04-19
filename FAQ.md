@@ -8,7 +8,7 @@ game.makeMove = function(move) {
     updateMoveOnUi(move);
   }, function(error) {
     hideProgressDialog();
-    if (error.cause == 'network_timeout') {
+    if (error.cause == 'no_internet') {
       showRetryDialog();
     } else {
       showGenericErrorDialog();
