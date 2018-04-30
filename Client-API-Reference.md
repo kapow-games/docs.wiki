@@ -107,6 +107,36 @@ Shares the `text` on the selected `medium`. If the `medium` is `null` / `undefin
 ```
 Possible values for `interval` are: `daily`/`weekly`/`monthly`/`alltime`.
 
+##### waitingScreen.show(parameters)
+To be used to show Kapow waiting screen, intended to be rendered when the game is waiting for opponent match(in vsRandom room) or challenge acceptance(in vsFriend room), in a multiplayer room.
+
+`parameters` is an object that defines the `onSuccess` and the `onFailure` callbacks, triggered when the API call is successfully executed or failed, respectively. For example:
+```
+{
+  'onSuccess': function() {
+                  console.log("Waiting Screen Shown");
+               },
+  'onFailure': function(error) {
+                  console.log("Waiting Screen not shown due to : ", JSON.stringify(error));
+               }
+}
+```
+
+##### waitingScreen.hide(parameters)
+To be used to close the Kapow waiting screen shown earlier.
+
+`parameters` is an object that defines the `onDismiss` and the `onError` callbacks, triggered when the API call is successfully executed or failed, respectively. For example:
+```
+{
+  'onDismiss': function() {
+                  console.log("Waiting Screen succesfully dismissed");
+               },
+  'onError': function(error) {
+                  console.log("Waiting Screen dismiss failure: ", JSON.stringify(error));
+               }
+}
+```
+
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible `game` object.
 
