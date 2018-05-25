@@ -118,10 +118,13 @@ Note: Deprecated from JSBridge version 2.x onwards. Instead, pass following as p
   'onDismiss': function(){...} //optional
 }
 ```
-Possible values for 'defaultAudience' are: [‘friends’, ‘country’, ‘global’]
-'metrics' is to restrict the options in scoreboard metric dropdown list. If null, all metrics will be displayed.
-onError will be triggered if scoreboard rendering failed.
-onDismiss will be triggered when the player comes back to game screen from scoreboard screen.
+`defaultAudience` can have following values : `[‘friends’, ‘country’, ‘global’]`
+
+`metrics` is to restrict the options in scoreboard metric dropdown list. If null, all metrics will be displayed.
+
+`onError` will be triggered if scoreboard rendering failed.
+
+`onDismiss` will be triggered when the player comes back to game screen from scoreboard screen.
 
 ##### waitingScreen.show(parameters)
 To be used to show Kapow waiting screen, intended to be rendered when the game is waiting for opponent match(in vsRandom room) or challenge acceptance(in vsFriend room), in a multiplayer room.
