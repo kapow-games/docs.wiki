@@ -107,6 +107,22 @@ Shares the `text` on the selected `medium`. If the `medium` is `null` / `undefin
 ```
 Possible values for `interval` are: `daily`/`weekly`/`monthly`/`alltime`.
 
+Note: Deprecated from JSBridge version 2.x onwards. Instead, pass following as parameter : 
+```
+{
+  'defaultMetric': 'coins',
+  'defaultInterval': 'daily',
+  'defaultAudience': 'global',
+  'metrics': ['coins','stars','distance'], //optional
+  'onError': function(error) {...}, //optional
+  'onDismiss': function(){...} //optional
+}
+```
+Possible values for 'defaultAudience' are: [‘friends’, ‘country’, ‘global’]
+'metrics' is to restrict the options in scoreboard metric dropdown list. If null, all metrics will be displayed.
+onError will be triggered if scoreboard rendering failed.
+onDismiss will be triggered when the player comes back to game screen from scoreboard screen.
+
 ##### waitingScreen.show(parameters)
 To be used to show Kapow waiting screen, intended to be rendered when the game is waiting for opponent match(in vsRandom room) or challenge acceptance(in vsFriend room), in a multiplayer room.
 
