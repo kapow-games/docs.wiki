@@ -19,6 +19,7 @@ These are APIs that can be accessed by your server JavaScript file.
 
 ##### endGame([`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks), roomId, successCb, failureCb)
 > Broadcasts the [`ranks`](https://github.com/kapow-games/docs/wiki/Objects#ranks) within the room as an `outcome` and saves it on Kapow servers.
+
 Note : Deprecated. Use [`game.end()`](https://github.com/kapow-games/docs/wiki/Server-API-Reference#gameendoutcome-roomid-successcb-failurecb)
 
 ##### game.end([`outcome`](https://github.com/kapow-games/docs/wiki/Objects#outcome), roomId, successCb, failureCb)
