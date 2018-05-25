@@ -182,7 +182,7 @@ game.onLevelEnd = function(coins) {
         'playerId': user.player.id
       },
       invokeLazily: true
-    });
+    }, successCallback, failureCallback);
   });
 }
 ```
