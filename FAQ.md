@@ -210,6 +210,7 @@ Possible values for interval are:
 ***
 
 #### Q. How do I implement Waiting Screens?
+Waiting screen APIs are available on and after jsBridge 2.2.
 Platform’s waiting screen api should be used by games when:
 * Waiting for other players to accept (in case of friends/rematch scenario)
 * Waiting for a random match to happen
