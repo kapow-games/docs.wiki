@@ -208,3 +208,21 @@ Possible values for interval are:
 * `alltime`
 
 ***
+
+#### Q. How do I implement Waiting Screens?
+Platform’s waiting screen api should be used by games when:
+* Waiting for other players to accept (in case of friends/rematch scenario)
+* Waiting for a random match to happen
+
+##### Usage of `kapow.waitingScreen.show(parameters)`
+* After making `startGameWithFriends`, `startGameWithRandom`, `rematch` calls to kapow, games should show a screen with spinner. When callbacks are invoked, do the following:
+  * Success: call `waitingScreen.show`
+  * Failure: Remove spinner and show appropriate error message
+* Handling when room is reopened. After `onLoad` event is triggered:
+  * If game has already begun continue with it.
+  * If opponent has not joined yet, i.e. `affiliation` is `invited` (friend/rematch) or only one player is in the room (random match): Call `waitingScreen.show`
+
+##### Usage of `kapow.waitingScreen.hide(parameters)`
+* When `onPlayerJoined` event is triggered, games should prepare there game play screen and when it is ready call `waitingScreen.hide`
+
+***
