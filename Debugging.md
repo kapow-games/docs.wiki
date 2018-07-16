@@ -6,7 +6,7 @@
   * Useful links: 
     * Genymotion (Android emulator): https://www.genymotion.com/fun-zone/
 
-* Install Kapow beta (https://betas.to/PYq43JPg) 
+* Install Kapow beta (https://betas.to/Gr77owz9) 
 * Sign in to the app
   * Launch the app and complete the Facebook login
 
