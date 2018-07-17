@@ -65,13 +65,13 @@ Note : Deprecated. Use [`game.end()`](https://github.com/kapow-games/docs/wiki/S
 ## Lifecycle events
 Note that each of these functions is to be defined inside the scope of a globally accessible game object.
 
-##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+##### onPlayerJoined(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when a new/invited player joins/accepts an invitation to the room.
 
-##### onPlayerLeft(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+##### onPlayerLeft(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when an existing player leaves.
 
-##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/API-Reference#player)>)
+##### onInviteRejected(<[`Player`](https://github.com/kapow-games/docs/wiki/Objects#player)>)
 > Called when an invited player rejects the invite.
 
 ### Storage
