@@ -195,9 +195,12 @@ Finally, to display the following interface within the game:
 game.showScoreboard = function() {
   kapow.boards.displayScoreboard({
     {
-      metric: 'total_coins',
-      interval: 'alltime'
-    }
+      'defaultMetric': 'total_coins',
+      'defaultInterval': 'alltime',
+      'defaultAudience': 'global',
+      'onError': function(error) {...}, //optional
+      'onDismiss': function(){...} //optional
+}
   });
 }
 ```
@@ -206,6 +209,11 @@ Possible values for interval are:
 * `weekly`
 * `monthly`
 * `alltime`
+
+Possible values for audience are:
+* `friends`
+* `country`
+* `global`
 
 ***
 
